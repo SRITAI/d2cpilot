@@ -1,0 +1,980 @@
+/* Layered Ambient Desk Shadow (Responds To Hover Lift Without Live Blur Recalcs) */
+.svc-desk-shadow {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: -2.2%;
+  height: 11%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: calc(.92 - var(--lift-amt, 0) * .28);
+  transform: translate3d(calc(var(--mag-x, 0) * -6px), 4px, 0) scale(calc(1 - var(--lift-amt, 0) * .06));
+  transition: opacity .28s ease;
+}
+
+.svc-desk-shadow::before,
+.svc-desk-shadow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.svc-desk-shadow::before {
+  inset: 18% 12% 24%;
+  background: radial-gradient(ellipse at center, rgba(24, 19, 13, .34) 0%, rgba(24, 19, 13, .12) 55%, transparent 78%);
+}
+
+.svc-desk-shadow::after {
+  inset: -12% -6% -8%;
+  background: radial-gradient(ellipse at center, rgba(32, 26, 18, .20) 0%, rgba(32, 26, 18, .06) 60%, transparent 82%);
+}
+
+.qcom-bag-hang {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  container-type: inline-size;
+  container-name: qcom-bag;
+  transform-origin: 50.8% 4.8%;
+}
+
+.svc-layer:not(.qcom-bag-img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.qcom-bag-img {
+  position: relative;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 22px rgba(24, 20, 14, .22));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Aviation Registration Marks */
+.svc-reg-mark {
+  position: absolute;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: .3cqi;
+  font-family: ui-monospace, 'Cascadia Mono', monospace;
+  font-size: 2.35cqi;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: rgba(24, 20, 16, .62);
+  border: 1px solid rgba(24, 20, 16, .35);
+  border-radius: 2px;
+  padding: .25cqi .65cqi;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.qcom-reg-mark {
+  right: 17.5%;
+  top: 37.2%;
+  transform: rotate(3.6deg);
+}
+
+.aivideo-reg-mark {
+  left: 14.5%;
+  top: 35.8%;
+  transform: rotate(1.1deg);
+}
+
+.webdev-reg-mark {
+  left: 5.5%;
+  bottom: 4.5%;
+  font-size: 2cqi;
+}
+
+
+/* =========================================================
+   01. QUICK COMMERCE — SHOPPING BAG LAYER CHOREOGRAPHY
+   ========================================================= */
+.qcom-layer-backwall {
+  z-index: 1;
+  transform: translate3d(calc(var(--mag-x, 0) * -3px), calc(var(--mag-y, 0) * -2.5px), 0);
+}
+
+.qcom-layer-handles {
+  z-index: 2;
+  transform-origin: 50% 6%;
+  transform:
+    translate3d(calc(var(--mag-x, 0) * -3px), calc(var(--mag-y, 0) * -2px), 0)
+    scaleY(1);
+  transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+}
+
+.qcom-bag-card.is-active .qcom-layer-handles {
+  transform:
+    translate3d(calc(var(--mag-x, 0) * -3px), -2.5px, 0)
+    scaleY(1.04);
+}
+
+.qcom-layer-lettuce { z-index: 3; transition: transform .46s cubic-bezier(.22, 1.15, .36, 1); }
+.qcom-layer-durex { z-index: 3; transition: transform .42s cubic-bezier(.22, 1.15, .36, 1); }
+.qcom-layer-bread { z-index: 3; transition: transform .44s cubic-bezier(.22, 1.15, .36, 1); }
+.qcom-layer-can { z-index: 4; transition: transform .40s cubic-bezier(.22, 1.18, .36, 1); }
+.qcom-layer-tomato { z-index: 4; transition: transform .36s cubic-bezier(.22, 1.24, .36, 1); }
+
+.qcom-layer-produce {
+  transform: translate3d(calc(var(--mag-x, 0) * 6px), calc(var(--mag-y, 0) * 4px), 0);
+}
+
+.qcom-bag-card.is-active .qcom-layer-tomato {
+  transform: translate3d(calc(var(--mag-x, 0) * 9px), -11px, 0) rotate(4deg);
+}
+.qcom-bag-card.is-active .qcom-layer-can {
+  transform: translate3d(calc(var(--mag-x, 0) * 10px + 2px), -7px, 0) rotate(-6deg);
+}
+.qcom-bag-card.is-active .qcom-layer-bread {
+  transform: translate3d(calc(var(--mag-x, 0) * 8px + 2px), -12px, 0) rotate(2.6deg);
+}
+.qcom-bag-card.is-active .qcom-layer-lettuce {
+  transform: translate3d(calc(var(--mag-x, 0) * 7px - 2px), -6px, 0) rotate(-3.5deg);
+}
+.qcom-bag-card.is-active .qcom-layer-durex {
+  transform: translate3d(calc(var(--mag-x, 0) * 8px), -6px, 0) rotate(-2.2deg);
+}
+
+.qcom-layer-produce.is-popped {
+  animation: qcomProducePop .52s cubic-bezier(.2, 1.32, .38, 1);
+}
+
+@keyframes qcomProducePop {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  38% { transform: translate3d(0, -32px, 0) scale(1.07) rotate(-4deg); }
+  100% { transform: translate3d(0, -6px, 0) scale(1); }
+}
+
+/* Grocery Easter Egg Click Targets (Strictly Above Bag Rim) */
+.qcom-easter-hits {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.qcom-easter-btn {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.qcom-easter-btn:focus-visible {
+  outline: 2px dashed #b92b27;
+  outline-offset: 2px;
+}
+
+.qcom-hit-lettuce { left: 10%; top: 14%; width: 32%; height: 9%; }
+.qcom-hit-durex   { left: 10%; top: 21%; width: 23%; height: 12%; border-radius: 6px; }
+.qcom-hit-tomato  { left: 32%; top: 23%; width: 21%; height: 13%; }
+.qcom-hit-can     { left: 52%; top: 18%; width: 21%; height: 16%; border-radius: 10px; }
+.qcom-hit-bread   { left: 69%; top: 15%; width: 28%; height: 22%; border-radius: 20px; }
+
+/* Speed Lines (Visible Briefly Only On Interaction) */
+.qcom-speed-lines {
+  position: absolute;
+  left: -4%;
+  top: 2%;
+  width: 108%;
+  height: 44%;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity .24s ease, transform .3s ease;
+}
+
+.qcom-bag-card.is-active .qcom-speed-lines {
+  opacity: .88;
+  transform: scale(1);
+}
+
+/* Barcode Red Laser & READY TO DISPATCH Stamp */
+.qcom-barcode-scan-zone {
+  position: absolute;
+  left: 5.5%;
+  top: 81.6%;
+  width: 14.8%;
+  height: 7.6%;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.qcom-barcode-laser {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -12%;
+  width: 3px;
+  background: #ff2222;
+  box-shadow: 0 0 8px 2px rgba(255, 36, 36, .88);
+  opacity: 0;
+}
+
+.qcom-bag-card.is-scanning .qcom-barcode-laser {
+  animation: qcomLaserSweep .44s cubic-bezier(.35, 0, .2, 1) forwards;
+}
+
+@keyframes qcomLaserSweep {
+  0%   { left: -8%; opacity: .95; }
+  85%  { left: 102%; opacity: 1; }
+  100% { left: 108%; opacity: 0; }
+}
+
+.qcom-dispatch-stamp {
+  position: absolute;
+  left: 21.2%;
+  top: 82.6%;
+  z-index: 9;
+  pointer-events: none;
+  padding: .35cqi 1.1cqi;
+  border: 1.5px solid #a62820;
+  border-radius: 2px;
+  color: #a62820;
+  font-family: var(--display);
+  font-weight:400;
+  font-size: 2.55cqi;
+  line-height: 1;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: rotate(-4.5deg) scale(1.24);
+  transition: opacity .2s ease, transform .24s cubic-bezier(.22, 1.32, .38, 1);
+}
+
+.qcom-bag-card.is-stamped .qcom-dispatch-stamp {
+  opacity: .92;
+  transform: rotate(-4.5deg) scale(1);
+}
+
+/* =========================================================
+   02. AI VIDEOS — CLAPPERBOARD LAYER CHOREOGRAPHY
+   ========================================================= */
+.aivideo-flash-glow {
+  position: absolute;
+  left: 16%;
+  top: 2%;
+  width: 74%;
+  height: 40%;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 224, .95) 0%, rgba(255, 228, 148, .52) 45%, transparent 74%);
+  opacity: 0;
+  transform: scale(.76);
+  transition: opacity .16s ease, transform .26s ease;
+}
+
+.aivideo-bag-card[data-ai-phase="flash"] .aivideo-flash-glow {
+  opacity: .94;
+  transform: scale(1.1);
+}
+
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-flash-glow {
+  opacity: .16;
+  transform: scale(1);
+}
+
+.aivideo-layer-splash {
+  z-index: 2;
+  transform-origin: 60% 20%;
+  transform: translate3d(calc(var(--mag-x, 0) * -4px), calc(var(--mag-y, 0) * -3px), 0);
+  transition: transform .38s cubic-bezier(.22, 1.24, .36, 1);
+}
+
+.aivideo-layer-reel {
+  z-index: 2;
+  transform-origin: 28.82% 28.71%;
+  transform: translate3d(calc(var(--mag-x, 0) * -3px), calc(var(--mag-y, 0) * -2px), 0) rotate(0deg);
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+
+.aivideo-layer-filmstrip {
+  z-index: 3;
+  transform: translate3d(calc(var(--mag-x, 0) * 5px), calc(var(--mag-y, 0) * 3px), 0);
+}
+
+.aivideo-film-glint {
+  position: absolute;
+  left: 34.5%;
+  top: 22.5%;
+  width: 14.5%;
+  height: 9%;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 4px;
+  background: linear-gradient(108deg, transparent 22%, rgba(255, 240, 178, .68) 50%, transparent 78%);
+  background-size: 220% 100%;
+  background-position: 180% 0;
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+
+.aivideo-layer-can {
+  z-index: 3;
+  transform-origin: 61% 24%;
+  transform: translate3d(calc(var(--mag-x, 0) * 8px), calc(var(--mag-y, 0) * 5px), 0);
+  transition: transform .36s cubic-bezier(.22, 1.2, .36, 1);
+}
+
+.aivideo-layer-orange {
+  z-index: 3;
+  transform-origin: 77% 22%;
+  transform: translate3d(calc(var(--mag-x, 0) * 8px), calc(var(--mag-y, 0) * 5px), 0);
+  transition: transform .36s cubic-bezier(.22, 1.25, .36, 1);
+}
+
+.aivideo-layer-body {
+  z-index: 4;
+}
+
+.aivideo-layer-clapstick {
+  z-index: 5;
+  transform-origin: 16.36% 26.95%;
+  transform: translate3d(calc(var(--mag-x, 0) * 6px), calc(var(--mag-y, 0) * 4px), 0) rotate(0deg);
+  transition: transform .18s cubic-bezier(.34, 1.15, .64, 1);
+}
+
+/* AI Videos Phases */
+.aivideo-bag-card[data-ai-phase="open"] .aivideo-layer-clapstick {
+  transform: translate3d(calc(var(--mag-x, 0) * 6px), calc(var(--mag-y, 0) * 4px), 0) rotate(-7.5deg);
+}
+
+.aivideo-bag-card[data-ai-phase="clap"] .aivideo-layer-clapstick {
+  transition: transform .14s cubic-bezier(.55, 0, .85, .36);
+  transform: translate3d(calc(var(--mag-x, 0) * 6px), calc(var(--mag-y, 0) * 4px), 0) rotate(24.5deg);
+}
+
+.aivideo-bag-card[data-ai-phase="clap"] .aivideo-layer-body {
+  animation: aivideoClapJolt .18s ease-out;
+}
+
+@keyframes aivideoClapJolt {
+  0% { transform: translate3d(0, 0, 0); }
+  45% { transform: translate3d(0, 3px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.aivideo-bag-card[data-ai-phase="flash"] .aivideo-layer-reel,
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-layer-reel {
+  transform: translate3d(calc(var(--mag-x, 0) * -3px), calc(var(--mag-y, 0) * -2px), 0) rotate(120deg);
+}
+
+.aivideo-bag-card[data-ai-phase="flash"] .aivideo-layer-can {
+  transform: translate3d(calc(var(--mag-x, 0) * 9px + 3px), -14px, 0) rotate(5.5deg);
+}
+
+.aivideo-bag-card[data-ai-phase="flash"] .aivideo-layer-orange {
+  transform: translate3d(calc(var(--mag-x, 0) * 9px + 2px), -10px, 0) rotate(-5.5deg);
+}
+
+.aivideo-bag-card[data-ai-phase="flash"] .aivideo-layer-splash {
+  transform: translate3d(calc(var(--mag-x, 0) * -4px), -5px, 0) scale(1.075);
+}
+
+.aivideo-bag-card[data-ai-phase="flash"] .aivideo-film-glint,
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-film-glint {
+  opacity: .9;
+  animation: aivideoFilmSweep .7s ease-in-out;
+}
+
+@keyframes aivideoFilmSweep {
+  0% { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+
+.aivideo-bag-card[data-ai-phase="flash"] .aivideo-layer-clapstick,
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-layer-clapstick {
+  transition: transform .32s cubic-bezier(.22, 1.15, .36, 1);
+  transform: translate3d(calc(var(--mag-x, 0) * 6px), calc(var(--mag-y, 0) * 4px), 0) rotate(0deg);
+}
+
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-layer-can {
+  transform: translate3d(calc(var(--mag-x, 0) * 8px + 1px), -4px, 0) rotate(2deg);
+}
+
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-layer-orange {
+  transform: translate3d(calc(var(--mag-x, 0) * 8px), -3px, 0) rotate(-2deg);
+}
+
+/* Studio REC Timecode (Upper Clapboard Yellow Corner — Zero Overlap) */
+.aivideo-rec-hud {
+  position: absolute;
+  right: 17%;
+  top: 35.8%;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1cqi;
+  padding: .42cqi 1.05cqi;
+  border-radius: 3px;
+  border: 1px solid rgba(20, 18, 16, .34);
+  background: rgba(255, 248, 224, .76);
+  color: #141210;
+  font-family: ui-monospace, 'Cascadia Mono', monospace;
+  font-size: 2.3cqi;
+  font-weight: 800;
+  letter-spacing: .08em;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(1.1deg) translateY(3px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.aivideo-rec-dot {
+  width: 1.75cqi;
+  height: 1.75cqi;
+  border-radius: 50%;
+  background: #d82424;
+  box-shadow: 0 0 6px rgba(216, 36, 36, .8);
+}
+
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-rec-hud {
+  opacity: .98;
+  transform: rotate(1.1deg) translateY(0);
+}
+
+.aivideo-bag-card[data-ai-phase="rec"] .aivideo-rec-dot {
+  animation: recDotBlink .95s ease-in-out infinite;
+}
+
+@keyframes recDotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.86); }
+}
+
+/* =========================================================
+   03. WEBSITE & APP DEV — 4-STAGE KHABY LAME BREAKOUT
+   ========================================================= */
+.webdev-layer-tag {
+  z-index: 1;
+  transform-origin: 12% 11%;
+  transform: translate3d(calc(var(--mag-x, 0) * -4px), calc(var(--mag-y, 0) * -3px), 0);
+  transition: transform .42s cubic-bezier(.22, 1.25, .36, 1);
+}
+
+.webdev-layer-parcel {
+  z-index: 1;
+  transform: translate3d(calc(var(--mag-x, 0) * -4px), calc(var(--mag-y, 0) * -3px), 0);
+  transition: transform .4s ease;
+}
+
+.webdev-layer-base {
+  z-index: 2;
+}
+
+.webdev-layer-awning {
+  z-index: 4;
+  transform-origin: 28% 22%;
+  transform: translate3d(calc(var(--mag-x, 0) * 5px), calc(var(--mag-y, 0) * 3px), 0);
+  transition: transform .32s ease;
+}
+
+.webdev-layer-shoe {
+  z-index: 5;
+  transform-origin: 40% 18%;
+  transform: translate3d(calc(var(--mag-x, 0) * 8px), calc(var(--mag-y, 0) * 5px), 0);
+  transition: transform .34s cubic-bezier(.22, 1.24, .36, 1);
+}
+
+.webdev-layer-cursor {
+  z-index: 6;
+  transform-origin: 47% 22%;
+  transform: translate3d(calc(var(--mag-x, 0) * 9px), calc(var(--mag-y, 0) * 6px), 0);
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1);
+}
+
+.webdev-click-ring {
+  position: absolute;
+  left: 37%;
+  top: 16%;
+  width: 6cqi;
+  height: 6cqi;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 2px solid #b92b27;
+  opacity: 0;
+  transform: scale(.3);
+}
+
+/* Stage 1: Cursor to Sneaker + Click + Awning Flutter + Tag Swing */
+.webdev-bag-card[data-webdev-stage="1"] .webdev-layer-cursor,
+.webdev-bag-card[data-webdev-stage="2"] .webdev-layer-cursor,
+.webdev-bag-card[data-webdev-stage="3"] .webdev-layer-cursor,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-layer-cursor {
+  transform: translate3d(calc(-3.4% + var(--mag-x, 0) * 10px), calc(-2.8% + var(--mag-y, 0) * 6px), 0) scale(.92);
+}
+
+.webdev-bag-card[data-webdev-stage="1"] .webdev-click-ring {
+  animation: webdevCursorClick .42s ease-out forwards;
+}
+
+@keyframes webdevCursorClick {
+  0%   { opacity: .95; transform: scale(.35); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+.webdev-bag-card[data-webdev-stage="1"] .webdev-layer-shoe,
+.webdev-bag-card[data-webdev-stage="2"] .webdev-layer-shoe,
+.webdev-bag-card[data-webdev-stage="3"] .webdev-layer-shoe,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-layer-shoe {
+  transform: translate3d(calc(var(--mag-x, 0) * 8px), -4px, 0) rotate(6deg);
+}
+
+.webdev-bag-card[data-webdev-stage="1"] .webdev-layer-awning,
+.webdev-bag-card[data-webdev-stage="2"] .webdev-layer-awning,
+.webdev-bag-card[data-webdev-stage="3"] .webdev-layer-awning,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-layer-awning {
+  transform: translate3d(calc(var(--mag-x, 0) * 5px), -2px, 0) rotate(-1.2deg) scaleY(1.022);
+}
+
+.webdev-bag-card[data-webdev-stage="1"] .webdev-layer-tag,
+.webdev-bag-card[data-webdev-stage="2"] .webdev-layer-tag,
+.webdev-bag-card[data-webdev-stage="3"] .webdev-layer-tag,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-layer-tag {
+  transform: translate3d(calc(var(--mag-x, 0) * -4px), calc(var(--mag-y, 0) * -3px), 0) rotate(7deg);
+}
+
+/* Stage 2: Cornhub Progress Bar Overlay (Exact 5.3deg Screen Tilt Match) */
+.webdev-scrub-track {
+  position: absolute;
+  left: 60.0%;
+  top: 70.6%;
+  width: 32.5%;
+  height: 1.05%;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: rotate(5.3deg);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.webdev-scrub-fill {
+  position: absolute;
+  left: 0;
+  top: 22%;
+  height: 55%;
+  width: 36%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f39a1b, #ffb639);
+  transition: width .46s cubic-bezier(.22, 1, .36, 1);
+}
+
+.webdev-scrub-knob {
+  position: absolute;
+  top: 50%;
+  left: 36%;
+  width: 1.55cqi;
+  height: 1.55cqi;
+  border-radius: 50%;
+  background: #ffb639;
+  box-shadow: 0 0 6px rgba(255, 182, 57, .85);
+  transform: translate(-50%, -50%);
+  transition: left .46s cubic-bezier(.22, 1, .36, 1);
+}
+
+.webdev-bag-card[data-webdev-stage="2"] .webdev-scrub-track,
+.webdev-bag-card[data-webdev-stage="3"] .webdev-scrub-track,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-scrub-track {
+  opacity: 1;
+}
+
+.webdev-bag-card[data-webdev-stage="2"] .webdev-scrub-fill,
+.webdev-bag-card[data-webdev-stage="3"] .webdev-scrub-fill,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-scrub-fill {
+  width: 88%;
+}
+
+.webdev-bag-card[data-webdev-stage="2"] .webdev-scrub-knob,
+.webdev-bag-card[data-webdev-stage="3"] .webdev-scrub-knob,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-scrub-knob {
+  left: 88%;
+}
+
+/* Contact Shadow On Yellow Laptop Screen During Stage 3 Breakout */
+.webdev-khaby-shadow {
+  position: absolute;
+  left: 36%;
+  top: 52%;
+  width: 26%;
+  height: 22%;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  background: radial-gradient(ellipse at 52% 48%, rgba(44, 24, 8, .52) 0%, rgba(56, 32, 10, .24) 52%, transparent 78%);
+  opacity: 0;
+  transform: rotate(-16deg) translate3d(8px, -2px, 0) scale(.86);
+  transition: opacity .42s ease, transform .48s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Foreground Khaby Layer (Stage 0-1 Rest -> Stage 2 Prominent -> Stage 3 3D Breakout) */
+.webdev-layer-khaby {
+  z-index: 8;
+  transform-origin: 72% 72%;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform .5s cubic-bezier(.18, 1.15, .34, 1);
+}
+
+.webdev-layer-cornhub-top {
+  z-index: 9;
+}
+
+.webdev-bag-card[data-webdev-stage="2"] .webdev-layer-khaby {
+  transform: translate3d(calc(-.6% + var(--mag-x, 0) * 4px), calc(-.2% + var(--mag-y, 0) * 2px), 0) scale(1.018);
+}
+
+.webdev-bag-card[data-webdev-stage="3"] .webdev-layer-khaby,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-layer-khaby {
+  transform: translate3d(calc(-2.6% + var(--mag-x, 0) * 11px), calc(-.35% + var(--mag-y, 0) * 6px), 0) scale(1.076) rotate(-1.35deg);
+}
+
+.webdev-bag-card[data-webdev-stage="3"] .webdev-khaby-shadow,
+.webdev-bag-card[data-webdev-stage="4"] .webdev-khaby-shadow {
+  opacity: .95;
+  transform: rotate(-16deg) translate3d(calc(-10px + var(--mag-x, 0) * 6px), 5px, 0) scale(1.08);
+}
+
+/* Stage 4: Handwritten Paper Cutout Speech Bubble */
+.webdev-speech-bubble {
+  position: absolute;
+  left: 53%;
+  top: 2.5%;
+  max-width: 46%;
+  z-index: 10;
+  pointer-events: none;
+  padding: 1.5cqi 2.1cqi;
+  background: #fbf7ec;
+  color: #141210;
+  border: 2px solid #141210;
+  border-radius: 14px 18px 16px 12px / 12px 15px 14px 16px;
+  box-shadow: 3px 4px 0 rgba(20, 18, 16, .88);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(.82) rotate(2deg);
+  transform-origin: 40% 100%;
+  transition: opacity .24s ease, transform .3s cubic-bezier(.22, 1.3, .36, 1);
+}
+
+.webdev-speech-bubble p {
+  margin: 0;
+  font-family: 'Comic Sans MS', 'Bradley Hand', 'Segoe Print', cursive, sans-serif;
+  font-weight: 700;
+  font-size: 3cqi;
+  line-height: 1.18;
+  letter-spacing: -.01em;
+}
+
+.webdev-speech-bubble::before {
+  content: "";
+  position: absolute;
+  left: 34%;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: #fbf7ec;
+  border-right: 2px solid #141210;
+  border-bottom: 2px solid #141210;
+  transform: rotate(42deg) skewX(-12deg);
+}
+
+.webdev-bag-card[data-webdev-stage="4"] .webdev-speech-bubble {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(-1.5deg);
+}
+
+/* =========================================================
+   TYPOGRAPHY PRINT FACES & SERVICE-SPECIFIC INK CTAS
+   ========================================================= */
+.qcom-bag-print {
+  position: absolute;
+  left: 8.8%;
+  top: 39.2%;
+  width: 63.2%;
+  height: 44.5%;
+  z-index: 7;
+  transform: rotate(3.6deg);
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 2.2cqi;
+  text-align: left;
+  padding: 1.2cqi 1.5cqi;
+}
+
+.qcom-bag-headline {
+  margin: 0;
+  font-family: var(--display);
+  font-weight:400;
+  line-height: .88;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: #141210;
+  display: grid;
+  justify-items: start;
+  gap: .4cqi;
+}
+
+.qcom-bag-line1 {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqi;
+}
+
+.qcom-bag-word-quick { font-size: 13cqi; }
+.qcom-bag-word-commerce { font-size: 11.4cqi; }
+
+.qcom-bag-stopwatch {
+  width: 12.8cqi;
+  height: auto;
+  flex: 0 0 auto;
+  transform: rotate(-4deg);
+}
+
+.qcom-bag-card.is-active .qcom-bag-stopwatch {
+  animation: qcomStopwatchPulse 1.1s ease-in-out infinite;
+}
+
+.qcom-bag-banner {
+  display: inline-block;
+  margin-top: .4cqi;
+  padding: 1cqi 2.4cqi 1.15cqi;
+  background: #141210;
+  color: #f8ce3f;
+  font-family: var(--display);
+  font-weight:400;
+  font-size: 4.9cqi;
+  line-height: 1.02;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  border-radius: .9cqi;
+  box-shadow: 0 2px 6px rgba(20, 18, 16, .24);
+  transform: rotate(-.5deg);
+}
+
+.qcom-bag-copy {
+  margin: .6cqi 0 0;
+  max-width: 100%;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3.35cqi;
+  line-height: 1.28;
+  font-weight: 600;
+  color: #181410;
+}
+
+.qcom-bag-copy strong {
+  font-weight:400;
+  color: #0e0c09;
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 18, 16, .42);
+  text-underline-offset: 2px;
+}
+
+.qcom-bag-actions {
+  margin-top: auto;
+  padding-top: 1.2cqi;
+}
+
+/* Service-Specific Crimson Ink CTA (Replaces Static HIRE NOW Mask Cleanly) */
+.svc-ink-cta {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: .4cqi .5cqi 1.2cqi 0;
+  border: 0;
+  background: transparent;
+  color: #a62820;
+  font-family: var(--display);
+  font-weight:400;
+  font-size: 8cqi;
+  line-height: .96;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  mix-blend-mode: multiply;
+  cursor: pointer;
+  transition: color .18s ease, transform .14s cubic-bezier(.22, 1, .36, 1);
+}
+
+.svc-cta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqi;
+  white-space: nowrap;
+}
+
+.svc-cta-arrow {
+  display: inline-block;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight:400;
+  font-size: .88em;
+  transition: transform .22s cubic-bezier(.22, 1.28, .36, 1);
+}
+
+.svc-cta-underline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.2cqi;
+  pointer-events: none;
+}
+
+.svc-cta-underline path {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  transition: stroke-dashoffset .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+.svc-ink-cta:hover,
+.svc-ink-cta:focus-visible {
+  color: #b91c18;
+  transform: scale(1.035);
+}
+
+.svc-ink-cta:hover .svc-cta-arrow,
+.svc-ink-cta:focus-visible .svc-cta-arrow {
+  transform: translate3d(6px, 0, 0);
+}
+
+.svc-ink-cta:hover .svc-cta-underline path,
+.svc-ink-cta:focus-visible .svc-cta-underline path {
+  stroke-dashoffset: 0;
+}
+
+.svc-ink-cta:active {
+  transform: scale(.96) translate3d(0, 1px, 0);
+}
+
+.svc-ink-cta:focus-visible {
+  outline: 2px solid #1e3fd4;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+@keyframes qcomStopwatchPulse {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(-10deg) scale(1.06); }
+}
+
+/* Column 2 — AI Videos Clapperboard Typography */
+.aivideo-bag-card.is-active .aivideo-camera-svg {
+  animation: qcomStopwatchPulse 1.1s ease-in-out infinite;
+}
+
+.aivideo-bag-print {
+  position: absolute;
+  left: 13.5%;
+  top: 41.2%;
+  width: 61.5%;
+  height: 46.8%;
+  z-index: 7;
+  transform: rotate(1.1deg);
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 2.1cqi;
+  text-align: left;
+  padding: 1.2cqi 1.5cqi;
+}
+
+.aivideo-line1 {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqi;
+}
+
+.aivideo-word-ai { font-size: 13.6cqi; }
+.aivideo-word-videos { font-size: 13.2cqi; }
+
+.aivideo-camera-svg {
+  width: 13.8cqi;
+  height: auto;
+  flex: 0 0 auto;
+  transform: rotate(-3deg);
+}
+
+.aivideo-banner { font-size: 4.55cqi; }
+
+.aivideo-copy {
+  font-size: 3.5cqi;
+  line-height: 1.24;
+  max-width: 24ch;
+}
+
+/* Column 3 — Website & App Development Typography */
+.webdev-bag-print {
+  position: absolute;
+  left: 6.2%;
+  top: 37.8%;
+  width: 53.5%;
+  height: 39.2%;
+  z-index: 7;
+  transform: rotate(-.35deg);
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1.75cqi;
+  text-align: left;
+  padding: 1cqi 1.1cqi;
+}
+
+.webdev-headline {
+  gap: .25cqi;
+  line-height: .91;
+}
+
+.webdev-word-line1 {
+  font-size: 8.85cqi;
+  white-space: nowrap;
+}
+
+.webdev-word-line2 {
+  font-size: 8.65cqi;
+  white-space: nowrap;
+}
+
+.webdev-banner {
+  font-size: 3.18cqi;
+  padding: .8cqi 1.65cqi .9cqi;
+  margin-top: .2cqi;
+}
+
+.webdev-copy {
+  margin-top: .3cqi;
+  max-width: 33.2cqi;
+  font-size: 3.08cqi;
+  line-height: 1.24;
+}
+
+.webdev-hire-btn {
+  font-size: 6.95cqi;
+}

@@ -1,0 +1,1600 @@
+/* D2C Airlines — Free Boarding Pass Header CTA, Check-In Desk Modal, Mechanical Printer & Ticket Styles */
+
+/* ---------------------------------------------------------------------------
+   1. Miniature Vintage Boarding Ticket CTA inside Header (#header-free-ticket)
+   --------------------------------------------------------------------------- */
+.free-ticket-cta {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: stretch;
+  width: clamp(148px, 11.4vw, 174px);
+  height: clamp(54px, 4.35vw, 64px);
+  transform: rotate(-2.1deg);
+  transform-origin: center center;
+  perspective: 480px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  filter: drop-shadow(0 5px 6px rgba(24, 22, 19, 0.36)) drop-shadow(0 0 9px rgba(255, 203, 33, 0.65));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+  cursor: pointer;
+}
+
+.free-ticket-cta:hover,
+.free-ticket-cta:focus-visible {
+  transform: translateY(-4px) scale(1.03) rotate(-0.8deg);
+  filter: drop-shadow(0 9px 11px rgba(24, 22, 19, 0.42)) drop-shadow(0 0 14px rgba(255, 203, 33, 0.85));
+}
+
+.free-ticket-cta:active {
+  transform: translateY(1px) scale(0.98) rotate(-2.1deg);
+  filter: drop-shadow(0 2px 3px rgba(24, 22, 19, 0.28));
+}
+
+.ftc-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 6% 28% 7% 9%;
+  text-align: left;
+  overflow: hidden;
+}
+
+.ftc-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(assets/bp-header-ticket.webp) center / 100% 100% no-repeat;
+  clip-path: inset(0 25% 0 0);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ftc-body::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -45%;
+  width: 38%;
+  height: 160%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.52) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: ftcHighlightSheen 4.4s ease-in-out infinite;
+}
+
+.ftc-plane-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fffdf6;
+  font: 700 8.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+.ftc-plane {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  color: #ffde59;
+}
+
+.ftc-label {
+  position: relative;
+  z-index: 1;
+  font: 400 clamp(16px, 1.32vw, 20px)/0.95 var(--display);
+  letter-spacing: 0.03em;
+  color: #14110d;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.ftc-barcode {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 78%;
+  height: 5px;
+  margin-top: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #181613 0 1.5px, transparent 1.5px 3px,
+    #181613 3px 4px, transparent 4px 5.5px,
+    #181613 5.5px 8px, transparent 8px 9.5px,
+    #181613 9.5px 10.5px, transparent 10.5px 12px
+  );
+  opacity: 0.88;
+}
+
+.ftc-corner-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.ftc-corner-flap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: url(assets/bp-header-corner.webp) right center / 100% 100% no-repeat;
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.ftc-stamp-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 1.8px dashed #b2261c;
+  background: rgba(255, 250, 238, 0.72);
+  color: #b2261c;
+  font: 700 8px/1 var(--mono);
+  transform: rotate(-14deg);
+  margin-top: 10px;
+}
+
+.free-ticket-cta:hover .ftc-corner-flap,
+.free-ticket-cta:focus-visible .ftc-corner-flap {
+  transform: rotateY(-30deg) rotateX(15deg) translateZ(4px);
+  filter: drop-shadow(-3px 4px 3px rgba(24, 22, 19, 0.38));
+}
+
+@keyframes ftcHighlightSheen {
+  0%, 74% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  82% { opacity: 0.9; }
+  100% { transform: translateX(460%) skewX(-18deg); opacity: 0; }
+}
+
+/* Header responsive balancing so ALL breakpoints keep crisp single-row alignment & unchanged height */
+@media (min-width: 721px) and (max-width: 1100px) {
+  #masthead .masthead-inner {
+    gap: 0.55vw;
+    padding-inline: 1.8vw;
+  }
+  #masthead .masthead-actions {
+    gap: 0.65vw;
+  }
+  #masthead .nav-link {
+    font-size: clamp(13px, 1.44vw, 17.5px);
+    padding-inline: 0.25vw;
+  }
+  #masthead #menu > .nav-link::before,
+  #masthead #menu > .picker + .nav-link::before {
+    margin-inline: 0.45vw;
+    height: 16px;
+  }
+  #masthead .batt-widget {
+    width: 12.2vw;
+    max-width: 124px;
+  }
+  #masthead .hire-ticket {
+    width: 12.8vw;
+    height: 4.7vw;
+  }
+  #masthead .hire-label,
+  #masthead .hire-ticket b {
+    font-size: 1.65vw;
+  }
+  .free-ticket-cta {
+    width: clamp(106px, 13vw, 134px);
+    height: clamp(41px, 4.95vw, 50px);
+  }
+  .ftc-body {
+    padding: 6% 27% 6% 8%;
+  }
+  .ftc-plane-row {
+    font-size: 6.8px;
+    gap: 3px;
+  }
+  .ftc-plane {
+    width: 8px;
+    height: 8px;
+  }
+  .ftc-label {
+    font-size: clamp(12.5px, 1.55vw, 15.5px);
+  }
+  .ftc-stamp-seal {
+    width: 17px;
+    height: 17px;
+    font-size: 6px;
+    margin-top: 7px;
+  }
+}
+
+@media (max-width: 720px) {
+  #masthead .times-name {
+    font-size: clamp(14px, 3.9vw, 22px);
+  }
+  #masthead .masthead-inner {
+    gap: 4px;
+    padding-inline: 2.2vw;
+  }
+  #masthead .masthead-actions {
+    gap: clamp(3px, 1.1vw, 6px);
+  }
+  .free-ticket-cta {
+    width: clamp(78px, 20.5vw, 96px);
+    height: 40px;
+  }
+  .ftc-body {
+    padding: 5% 26% 6% 7%;
+  }
+  .ftc-plane-row {
+    font-size: 5.8px;
+    gap: 2px;
+  }
+  .ftc-plane {
+    width: 6.5px;
+    height: 6.5px;
+  }
+  .ftc-label {
+    font-size: clamp(11px, 2.95vw, 13px);
+    letter-spacing: 0.015em;
+  }
+  .ftc-barcode {
+    height: 3px;
+    margin-top: 1px;
+  }
+  .ftc-stamp-seal {
+    width: 14px;
+    height: 14px;
+    font-size: 5.5px;
+    margin-top: 6px;
+  }
+  #masthead .batt-widget {
+    width: clamp(60px, 15.8vw, 76px);
+  }
+  #masthead .hire-ticket {
+    width: clamp(66px, 17.4vw, 88px);
+    min-height: 36px;
+  }
+  #masthead .hire-label,
+  #masthead .hire-ticket b {
+    font-size: clamp(9.5px, 2.75vw, 13px);
+  }
+  #masthead .burger {
+    width: 29px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 380px) {
+  #masthead .times-name {
+    font-size: 3.7vw;
+  }
+  .free-ticket-cta {
+    width: 70px;
+    height: 36px;
+  }
+  .ftc-plane-row {
+    display: none;
+  }
+  .ftc-label {
+    font-size: 10px;
+  }
+  #masthead .batt-widget {
+    width: 55px;
+  }
+  #masthead .hire-ticket {
+    width: 60px;
+    min-height: 32px;
+  }
+  #masthead .hire-label,
+  #masthead .hire-ticket b {
+    font-size: 9.2px;
+  }
+  #masthead .burger {
+    width: 26px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   2. Check-In Desk Modal Shell
+   --------------------------------------------------------------------------- */
+body.bp-modal-open {
+  overflow: hidden;
+}
+
+.bp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.4vw, 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bp-modal[hidden] {
+  display: none !important;
+}
+
+.bp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(28, 22, 16, 0.72), rgba(14, 11, 8, 0.88));
+  animation: bpFadeIn 0.22s ease-out;
+}
+
+.bp-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1120px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  background: #faf2df url(assets/bp-desk-paper.webp) center / cover no-repeat;
+  border: 2.5px solid #181613;
+  box-shadow: 9px 11px 0 #181613, 0 26px 64px rgba(0, 0, 0, 0.56);
+  padding: clamp(18px, 3vw, 34px);
+  color: #181613;
+  animation: bpDocUnfold 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+}
+
+.bp-modal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 2px double #181613;
+  font: 700 11.5px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bp-airline-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bp-wings-mini {
+  width: 50px;
+  height: auto;
+  opacity: 0.9;
+}
+
+.bp-airline-name {
+  font: 400 clamp(22px, 2.2vw, 29px)/1 var(--display);
+  letter-spacing: 0.04em;
+  color: #181613;
+}
+
+.bp-powered-tag {
+  background: #ffcb21;
+  border: 1.5px solid #181613;
+  padding: 3px 8px;
+  font: 700 10.5px/1 var(--mono);
+  color: #181613;
+}
+
+.bp-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bp-sound-toggle,
+.bp-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid #181613;
+  background: #fffdf6;
+  padding: 6px 11px;
+  font: 700 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-height: 36px;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.bp-sound-toggle:hover,
+.bp-close-btn:hover {
+  background: #181613;
+  color: #ffcb21;
+  transform: translateY(-1px);
+}
+
+/* Check-In Form Layout */
+.bp-hero-lead {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 16px;
+  background: #fffaf0;
+  border: 1.5px solid #181613;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.bp-hero-lead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #ffcb21 0 28px, #181613 28px 34px, #b2261c 34px 52px);
+}
+
+.bp-hero-copy h2 {
+  font: 400 clamp(32px, 3.8vw, 52px)/0.98 var(--display);
+  letter-spacing: -0.01em;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.bp-hero-copy h2 .bp-crimson {
+  color: #b2261c;
+}
+
+.bp-quote {
+  margin: 10px 0 8px;
+  display: inline-block;
+  padding: 5px 10px;
+  background: #ffdf6e;
+  border-left: 3.5px solid #b2261c;
+  font: 800 14px/1.35 var(--body);
+  font-style: italic;
+}
+
+.bp-desc {
+  font: 500 14.5px/1.55 var(--body);
+  color: #2f2922;
+  margin: 0 0 8px;
+}
+
+.bp-no-fees {
+  font: 700 11.5px/1.4 var(--mono);
+  text-transform: uppercase;
+  color: #4b4237;
+  letter-spacing: 0.03em;
+}
+
+.bp-pilot-desk-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.bp-pilot-desk-thumb img {
+  width: clamp(130px, 16vw, 210px);
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(24, 22, 19, 0.22));
+}
+
+.bp-gate-chip {
+  border: 1.5px dashed #b2261c;
+  padding: 4px 10px;
+  font: 700 10.5px/1.2 var(--mono);
+  color: #b2261c;
+  transform: rotate(-2deg);
+  background: #fffdf7;
+}
+
+.bp-counter-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Passenger Check-In Form Inputs */
+.bp-form-card {
+  background: #fffdf6;
+  border: 2px solid #181613;
+  box-shadow: 5px 6px 0 #181613;
+  padding: clamp(16px, 2.3vw, 24px);
+}
+
+.bp-doc-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px dashed #181613;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  font: 700 11.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bp-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+}
+
+.bp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bp-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.bp-field label {
+  font: 700 11px/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2b241c;
+}
+
+.bp-field input,
+.bp-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1.5px solid #181613;
+  background: #faf5e8;
+  font: 600 16px/1.3 var(--body);
+  color: #181613;
+  border-radius: 0;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.bp-field input:focus,
+.bp-field select:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 3px 3px 0 #ffcb21;
+}
+
+.bp-field.is-invalid input {
+  border-color: #b2261c;
+  background: #fff3f1;
+}
+
+/* Honeypot invisible field */
+.bp-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Miniature Baggage-Tag Style Multi-Select Checkboxes */
+.bp-turbulence-group {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1.5px dashed #18161380;
+}
+
+.bp-group-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 700 11px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.bp-baggage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.bp-tag-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 12px 8px 22px;
+  min-height: 38px;
+  background: #f4ebd2;
+  border: 1.5px solid #181613;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  font: 700 12.5px/1.2 var(--body);
+  color: #181613;
+  user-select: none;
+  transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+/* Brass luggage tag eyelet hole */
+.bp-tag-option::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #faf3e2;
+  border: 1.5px solid #181613;
+}
+
+.bp-tag-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.bp-tag-option:hover {
+  background: #ffe899;
+  transform: translateY(-1px) rotate(-0.6deg);
+}
+
+.bp-tag-option:has(input:checked) {
+  background: #ffcb21;
+  box-shadow: 2px 3px 0 #b2261c;
+  transform: rotate(-1deg);
+}
+
+.bp-tag-option:has(input:focus-visible) {
+  outline: 2.5px solid #1768d2;
+  outline-offset: 2px;
+}
+
+.bp-tag-check {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #181613;
+  background: #fffdf7;
+  font: 900 11px/1 Arial, sans-serif;
+  color: #b2261c;
+}
+
+.bp-tag-option:has(input:checked) .bp-tag-check {
+  background: #181613;
+  color: #ffcb21;
+}
+
+.bp-tag-option:has(input:checked) .bp-tag-check::before {
+  content: "✓";
+}
+
+/* Consent Checkbox */
+.bp-consent-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f9f2df;
+  border: 1px dashed #181613;
+  font: 500 13px/1.45 var(--body);
+}
+
+.bp-consent-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: #b2261c;
+}
+
+.bp-consent-row a {
+  color: #b2261c;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bp-form-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #fff0ee;
+  border: 2px solid #b2261c;
+  color: #8f160f;
+  font: 700 13px/1.4 var(--body);
+}
+
+.bp-submit-wrap {
+  margin-top: 16px;
+}
+
+.bp-submit-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #b2261c;
+  color: #fffaf0;
+  border: 2px solid #181613;
+  box-shadow: 5px 5px 0 #181613;
+  font: 400 clamp(20px, 2vw, 26px)/1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.bp-submit-btn:hover:not(:disabled) {
+  background: #961d14;
+  transform: translate(-1px, -2px);
+  box-shadow: 6px 7px 0 #181613;
+}
+
+.bp-submit-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #181613;
+}
+
+.bp-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.bp-microcopy {
+  margin-top: 9px;
+  text-align: center;
+  font: 600 12px/1.4 var(--mono);
+  color: #4d4438;
+}
+
+/* Desktop Check-In Desk Live Draft Preview Stub */
+.bp-desk-preview {
+  background: #fffdf5;
+  border: 2px solid #181613;
+  box-shadow: 5px 6px 0 #181613;
+  overflow: hidden;
+  position: sticky;
+  top: 8px;
+}
+
+.bp-draft-band {
+  background: #ffcb21;
+  border-bottom: 2px solid #181613;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bp-draft-band strong {
+  font: 400 20px/1 var(--display);
+  letter-spacing: 0.03em;
+}
+
+.bp-draft-badge {
+  border: 1.5px solid #b2261c;
+  color: #b2261c;
+  padding: 2px 6px;
+  font: 700 10px/1 var(--mono);
+  background: #fffaf0;
+}
+
+.bp-draft-body {
+  padding: 14px;
+  display: grid;
+  gap: 11px;
+}
+
+.bp-draft-row small {
+  display: block;
+  font: 700 10px/1.2 var(--mono);
+  color: #625849;
+  text-transform: uppercase;
+}
+
+.bp-draft-row div {
+  font: 400 21px/1.15 var(--display);
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+
+.bp-draft-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  background: #f6eed7;
+  border: 1px dashed #181613;
+  font: 400 16px/1.1 var(--display);
+}
+
+.bp-draft-route span:last-child {
+  color: #b2261c;
+}
+
+.bp-draft-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  border-top: 1px dashed #18161370;
+  padding-top: 10px;
+}
+
+.bp-draft-foot {
+  background: #f3e7c7;
+  border-top: 1.5px dashed #181613;
+  padding: 10px 14px;
+  font: 700 10.5px/1.35 var(--mono);
+  color: #463d31;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Physical Mechanical Ticket Printer Animation Stage (< 3 seconds total)
+   --------------------------------------------------------------------------- */
+.bp-printer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 24px) 0 18px;
+  min-height: 410px;
+}
+
+.bp-printer-status {
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border: 1.5px solid #181613;
+  background: #ffcb21;
+  font: 700 12px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bp-printer-rig {
+  position: relative;
+  width: min(100%, 660px);
+  display: grid;
+  justify-items: center;
+}
+
+.bp-printer-machine {
+  position: relative;
+  width: min(100%, 580px);
+  aspect-ratio: 920 / 360;
+}
+
+.bp-printer-chassis {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bp-printer-led {
+  position: absolute;
+  left: 7.5%;
+  top: 47.5%;
+  width: 1.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: 4;
+  background: #ffb018;
+  box-shadow: 0 0 10px #ffb018;
+  animation: bpLedBlink 0.35s infinite alternate;
+}
+
+.bp-printer-stage.is-stamped .bp-printer-led {
+  top: 56%;
+  background: #27df4b;
+  box-shadow: 0 0 12px #27df4b;
+  animation: none;
+}
+
+.bp-printer-frontlip {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.bp-eject-window {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  margin-top: -17%;
+  overflow: hidden;
+  padding: 4px 10px 26px;
+}
+
+.bp-emerging-card {
+  position: relative;
+  background: #fbf5e5 url(assets/bp-ticket-paper.webp) center / 100% 100% no-repeat;
+  padding: 18px 24px 16px;
+  box-shadow: 0 12px 22px rgba(24, 22, 19, 0.28);
+  transform: translateY(-92%);
+  transition: transform 1.05s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.bp-printer-stage.is-printing .bp-emerging-card,
+.bp-printer-stage.is-stamped .bp-emerging-card {
+  transform: translateY(4px);
+}
+
+.bp-printer-stage.is-vibrating .bp-emerging-card {
+  animation: bpPaperThud 0.24s ease-out 1;
+}
+
+.bp-em-head {
+  display: flex;
+  justify-content: space-between;
+  font: 400 clamp(17px, 2vw, 22px)/1 var(--display);
+  margin-bottom: 14px;
+}
+
+.bp-em-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  font: 700 12px/1.3 var(--mono);
+}
+
+.bp-em-fields strong {
+  display: block;
+  font: 400 clamp(18px, 2.2vw, 25px)/1.1 var(--display);
+  color: #181613;
+}
+
+.bp-wooden-stamp-rig {
+  position: absolute;
+  right: 12%;
+  bottom: 24px;
+  z-index: 6;
+  width: clamp(115px, 20vw, 152px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(35px, -110px) rotate(12deg) scale(1.1);
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.16s ease;
+}
+
+.bp-printer-stage.is-stamping .bp-wooden-stamp-rig {
+  opacity: 1;
+  transform: translate(0, 6px) rotate(-4deg) scale(0.95);
+}
+
+.bp-printer-stage.is-lifting .bp-wooden-stamp-rig {
+  opacity: 0;
+  transform: translate(24px, -78px) rotate(8deg) scale(1.04);
+}
+
+.bp-ink-stamp-preview {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 8px 20px;
+  background: url(assets/bp-confirmed-frame.webp) center / 100% 100% no-repeat;
+  color: #b2261c;
+  transform: rotate(-7deg) scale(1.3);
+  opacity: 0;
+  transition: transform 0.16s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.12s ease;
+}
+
+.bp-printer-stage.is-stamped .bp-ink-stamp-preview {
+  opacity: 0.94;
+  transform: rotate(-7deg) scale(1);
+}
+
+.bp-ink-stamp-preview strong {
+  font: 400 28px/1 var(--display);
+  letter-spacing: 0.06em;
+}
+
+.bp-ink-stamp-preview span {
+  font: 700 8.5px/1 var(--mono);
+}
+
+/* ---------------------------------------------------------------------------
+   4. Confirmed Welcome Aboard Screen + Personalised Boarding Pass
+   --------------------------------------------------------------------------- */
+.bp-success-banner {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  background: #fffdf6;
+  border: 2px solid #181613;
+  box-shadow: 4px 5px 0 #181613;
+}
+
+.bp-success-banner h2 {
+  font: 400 clamp(28px, 3.3vw, 44px)/1.02 var(--display);
+  color: #b2261c;
+  margin-bottom: 6px;
+}
+
+.bp-success-banner p {
+  font: 500 14.5px/1.55 var(--body);
+  color: #2c251d;
+  margin: 4px 0;
+}
+
+.bp-success-banner .bp-success-quote {
+  margin-top: 8px;
+  font: 800 13.5px/1.4 var(--body);
+  font-style: italic;
+  color: #181613;
+  background: #ffdf6e;
+  display: inline-block;
+  padding: 4px 9px;
+}
+
+/* Live Interactive Personalised Boarding Pass (mirrors PNG/PDF output 1:1) */
+.bp-pass-wrapper {
+  filter: drop-shadow(0 12px 18px rgba(24, 22, 19, 0.24));
+  margin-bottom: 18px;
+}
+
+.bp-pass-sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1400 / 560;
+  background: url(assets/bp-ticket-paper.webp) center / 100% 100% no-repeat;
+  display: grid;
+  grid-template-columns: 72% 28%;
+  grid-template-rows: 17.5% 74% 8.5%;
+  color: #181613;
+}
+
+.bp-pass-gold-main {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.2% 0 3.4%;
+}
+
+.bp-pass-airline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 clamp(22px, 2.3vw, 31px)/1 var(--display);
+  letter-spacing: 0.03em;
+}
+
+.bp-pass-airline svg {
+  width: clamp(18px, 1.8vw, 24px);
+  height: auto;
+  color: #b2261c;
+}
+
+.bp-pass-subtitle {
+  font: 700 clamp(9px, 0.9vw, 12px)/1 var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.bp-pass-gold-stub {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 8% 0 5%;
+  text-align: right;
+}
+
+.bp-pass-gold-stub strong {
+  font: 400 clamp(14px, 1.55vw, 20px)/1 var(--display);
+}
+
+.bp-pass-gold-stub span {
+  font: 700 clamp(8px, 0.72vw, 10px)/1.1 var(--mono);
+}
+
+.bp-pass-main-body {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2% 3.2% 1.8% 3.4%;
+}
+
+.bp-pm-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.bp-pm-field small,
+.bp-stub-field small {
+  display: block;
+  font: 700 clamp(8px, 0.75vw, 10px)/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  color: #544b3f;
+  text-transform: uppercase;
+}
+
+.bp-pm-field strong {
+  display: block;
+  font: 400 clamp(16px, 1.85vw, 25px)/1.1 var(--display);
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bp-pm-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 1.5% 0;
+  border-block: 1.5px solid rgba(24, 22, 19, 0.18);
+}
+
+.bp-route-end strong {
+  display: block;
+  font: 400 clamp(18px, 2.3vw, 31px)/1 var(--display);
+}
+
+.bp-route-to strong {
+  color: #b2261c;
+}
+
+.bp-route-flight-line {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 8px;
+}
+
+.bp-route-flight-line i {
+  flex: 1;
+  border-top: 2px dashed #b2261c;
+}
+
+.bp-route-flight-line svg {
+  width: clamp(16px, 1.5vw, 22px);
+  color: #b2261c;
+  flex: none;
+}
+
+.bp-pm-specs {
+  display: grid;
+  grid-template-columns: 0.85fr 1.55fr 0.65fr 0.65fr 0.8fr;
+  gap: 8px;
+  padding-bottom: 1.4%;
+  border-bottom: 1.5px solid rgba(24, 22, 19, 0.18);
+}
+
+.bp-pm-specs strong {
+  font: 400 clamp(14px, 1.55vw, 21px)/1.1 var(--display);
+}
+
+.bp-pm-meta {
+  display: grid;
+  grid-template-columns: 0.92fr 1.05fr 0.9fr;
+  gap: 8px;
+  padding-right: 17%;
+  align-items: end;
+}
+
+.bp-pm-meta .bp-status-txt {
+  color: #b2261c;
+  font: 400 clamp(15px, 1.7vw, 23px)/1 var(--display);
+}
+
+.bp-pm-meta .bp-mono-val {
+  font: 700 clamp(11px, 1.12vw, 15px)/1.2 var(--mono);
+}
+
+.bp-confirmed-overlay {
+  position: absolute;
+  right: 2.2%;
+  bottom: 4.5%;
+  padding: 4px 11px;
+  background: url(assets/bp-confirmed-frame.webp) center / 100% 100% no-repeat;
+  color: #b2261c;
+  text-align: center;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.bp-confirmed-overlay strong {
+  display: block;
+  font: 400 clamp(15px, 1.5vw, 21px)/0.95 var(--display);
+  letter-spacing: 0.05em;
+}
+
+.bp-confirmed-overlay span {
+  display: block;
+  font: 700 clamp(6px, 0.55vw, 7.5px)/1.1 var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.bp-pass-stub-body {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4% 8% 3.5% 7%;
+}
+
+.bp-stub-field strong {
+  display: block;
+  font: 400 clamp(13px, 1.35vw, 18px)/1.1 var(--display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bp-stub-pair {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bp-stub-codes {
+  display: grid;
+  grid-template-columns: 52% 44%;
+  gap: 4%;
+  align-items: center;
+}
+
+.bp-qr-box {
+  background: #fffdf6;
+  border: 1.5px solid #181613;
+  padding: 3px;
+}
+
+.bp-qr-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bp-stub-barcode-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bp-stub-barcode {
+  height: clamp(46px, 5.2vw, 72px);
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #181613 0 2px, transparent 2px 5px,
+    #181613 5px 6px, transparent 6px 9px,
+    #181613 9px 13px, transparent 13px 15px,
+    #181613 15px 16px, transparent 16px 20px
+  );
+}
+
+.bp-stub-barcode-col span {
+  font: 700 clamp(6.5px, 0.62vw, 8px)/1 var(--mono);
+  color: #544b3f;
+}
+
+.bp-pass-footer-main {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 3.2% 0 3.4%;
+}
+
+.bp-pass-footer-main strong {
+  font: 800 clamp(9.5px, 0.92vw, 12px)/1 var(--body);
+  white-space: nowrap;
+}
+
+.bp-pass-footer-main span {
+  font: 700 clamp(7px, 0.62vw, 8.6px)/1 var(--mono);
+  color: #544b3f;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bp-pass-footer-stub {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 8% 0 7%;
+  font: 700 clamp(7.5px, 0.68vw, 9px)/1 var(--mono);
+  color: #544b3f;
+}
+
+/* Three Success Actions + Optional Secondary Format Pill */
+.bp-action-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.15fr 0.85fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.bp-download-split {
+  display: flex;
+  border: 2px solid #181613;
+  box-shadow: 4px 5px 0 #181613;
+  background: #ffcb21;
+}
+
+.bp-btn-download-main {
+  flex: 1;
+  min-height: 50px;
+  padding: 10px 14px;
+  font: 400 clamp(17px, 1.5vw, 21px)/1 var(--display);
+  letter-spacing: 0.03em;
+  color: #181613;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.bp-btn-download-main:hover {
+  background: #ffd854;
+}
+
+.bp-btn-pdf-sub {
+  padding: 0 14px;
+  border-left: 2px solid #181613;
+  background: #181613;
+  color: #ffcb21;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.05em;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bp-btn-pdf-sub:hover {
+  background: #b2261c;
+  color: #fffaf0;
+}
+
+.bp-btn-whatsapp,
+.bp-btn-home {
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 2px solid #181613;
+  box-shadow: 4px 5px 0 #181613;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 400 clamp(17px, 1.5vw, 21px)/1 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bp-btn-whatsapp {
+  background: #181613;
+  color: #fffaf0;
+}
+
+.bp-btn-whatsapp:hover,
+.bp-btn-home:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 6px 0 #b2261c;
+}
+
+.bp-btn-home {
+  background: #fffdf6;
+  color: #181613;
+}
+
+.bp-telemetry-note {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #f3ead3;
+  border: 1px dashed #18161388;
+  font: 600 11.5px/1.45 var(--mono);
+  color: #3a3228;
+}
+
+@keyframes bpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bpDocUnfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-10deg) translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes bpLedBlink {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes bpPaperThud {
+  0%, 100% { transform: translateY(4px); }
+  40% { transform: translateY(8px) scale(0.996); }
+}
+
+/* ---------------------------------------------------------------------------
+   5. Mobile Full-Screen Scrollable Check-In & Vertical Perforated Ticket
+   --------------------------------------------------------------------------- */
+@media (max-width: 959px) {
+  .bp-counter-grid,
+  .bp-hero-lead {
+    grid-template-columns: 1fr;
+  }
+  .bp-pilot-desk-thumb {
+    display: none;
+  }
+  .bp-desk-preview {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .bp-modal {
+    padding: 0;
+    align-items: stretch;
+  }
+  .bp-dialog {
+    width: 100%;
+    max-height: none;
+    min-height: 100dvh;
+    box-shadow: none;
+    border-inline: 0;
+    padding: 16px 14px 28px;
+  }
+  .bp-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Switch confirmed boarding pass to readable vertical perforated card on mobile */
+  .bp-pass-sheet {
+    aspect-ratio: auto;
+    background: #fbf5e5 url(assets/header-paper-fibre.webp) center / 340px repeat;
+    border: 2px solid #181613;
+    box-shadow: 5px 6px 0 #181613;
+    display: flex;
+    flex-direction: column;
+  }
+  .bp-pass-gold-main {
+    background: #ffcb21;
+    border-bottom: 2px solid #181613;
+    padding: 12px 14px;
+    order: 1;
+  }
+  .bp-pass-airline {
+    font-size: 24px;
+  }
+  .bp-pass-subtitle {
+    font-size: 10px;
+  }
+  .bp-pass-gold-stub {
+    display: none;
+  }
+  .bp-pass-main-body {
+    order: 2;
+    padding: 14px;
+    gap: 12px;
+  }
+  .bp-pm-field strong {
+    font-size: 21px;
+  }
+  .bp-route-end strong {
+    font-size: 22px;
+  }
+  .bp-pm-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .bp-pm-specs strong {
+    font-size: 17px;
+  }
+  .bp-pm-meta {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-right: 0;
+  }
+  .bp-pm-meta .bp-status-txt {
+    font-size: 20px;
+  }
+  .bp-pm-meta .bp-mono-val {
+    font-size: 12px;
+  }
+  .bp-confirmed-overlay {
+    position: static;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  .bp-confirmed-overlay strong {
+    font-size: 22px;
+  }
+  .bp-pass-stub-body {
+    order: 3;
+    border-top: 2px dashed #181613;
+    background: #f5ebd1;
+    padding: 14px;
+    gap: 10px;
+  }
+  .bp-stub-field strong {
+    font-size: 16px;
+  }
+  .bp-stub-codes {
+    grid-template-columns: 108px 1fr;
+    gap: 12px;
+  }
+  .bp-stub-barcode {
+    height: 54px;
+  }
+  .bp-pass-footer-main {
+    order: 4;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 14px;
+    background: #f3e6c5;
+    border-top: 1.5px solid #181613;
+  }
+  .bp-pass-footer-main strong {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+  .bp-pass-footer-main span {
+    font-size: 9.5px;
+    text-align: left;
+    white-space: normal;
+  }
+  .bp-pass-footer-stub {
+    display: none;
+  }
+  .bp-action-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-backdrop,
+  .bp-dialog,
+  .bp-printer-stage *,
+  .free-ticket-cta,
+  .ftc-corner-flap {
+    animation: none !important;
+    transition: none !important;
+  }
+}

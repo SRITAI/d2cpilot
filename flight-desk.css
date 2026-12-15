@@ -1,0 +1,58 @@
+/* Standalone D2C Airlines document. Only the browser scrolls. */
+html:has(.airlines){scroll-behavior:auto;scroll-padding-block:22px}
+body.airlines{min-height:100vh;background:#f8f1df;overflow-wrap:anywhere;color:#18130e}
+.airlines:before{opacity:.42}
+.checkin-page{width:min(93%,1376px);margin:auto;padding:clamp(15px,2.15vw,32px) 0 clamp(42px,5vw,74px)}
+.airlines .bp-modal-topbar{padding-bottom:14px;margin-bottom:20px;border-bottom:5px double #17130d}
+.airlines .bp-hero-lead{padding:clamp(16px,2vw,30px);background:rgba(255,252,239,.76);box-shadow:3px 4px #21140812;grid-template-columns:minmax(0,1fr) 31%}
+.airlines .bp-hero-copy h1{font:400 clamp(38px,4vw,64px)/1.045 var(--display);letter-spacing:-.01em;margin:0 0 3px}
+.airlines .bp-crimson{color:#b52317}
+.airlines .bp-quote{font-size:clamp(14px,1.1vw,17px)}
+.airlines .bp-desc{font-size:clamp(15px,1.11vw,18px);max-width:70ch;text-wrap:pretty}
+.airlines .bp-pilot-desk-thumb img{width:min(95%,300px)}
+.airlines .bp-desk-preview{position:sticky;top:16px}
+.airlines .bp-counter-grid{grid-template-columns:minmax(0,1.58fr) minmax(320px,1fr)}
+.airlines .bp-field,.airlines .bp-form-card,.bp-desk-preview,.airlines .bp-field input,.airlines .bp-field select,.bp-counter-grid>*{min-width:0;max-width:100%}
+.airlines .bp-field input,.airlines .bp-field select{width:100%;font-size:16px}
+.airlines .bp-draft-foot{font-size:13px}
+.airlines .bp-doc-title,.airlines .bp-group-legend{gap:8px;flex-wrap:wrap}
+.airlines .bp-tag-option{max-width:100%;white-space:normal}
+.airlines .bp-hp{position:absolute!important;clip-path:inset(100%);width:1px!important;height:1px!important;left:0!important;opacity:0!important}
+.airlines .bp-btn-home{display:inline-flex;align-items:center;justify-content:center}
+.airlines .bp-top-controls>*{white-space:nowrap;min-height:40px}
+.airlines input:focus-visible,.airlines button:focus-visible,.airlines a:focus-visible{outline:2px solid #0655af;outline-offset:2px}
+.airlines .bp-tag-option:focus-within{outline:2px solid #1458b5;outline-offset:2px}
+@media(max-width:959px){
+ .airlines .bp-counter-grid{grid-template-columns:1fr}
+ .airlines .bp-hero-lead{grid-template-columns:1fr}
+ .airlines .bp-desk-preview{display:block;position:static}
+ .airlines .bp-field select{font-size:15px}
+ .airlines .bp-powered-tag{display:none}
+}
+@media(max-width:620px){
+ .checkin-page{width:92%}
+ .airlines .bp-modal-topbar{gap:4px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px}
+ .airlines .bp-airline-mark{gap:5px}
+ .airlines .bp-wings-mini{display:none}
+ .airlines .bp-airline-name{font-size:clamp(18px,5vw,25px)}
+ .airlines .bp-top-controls{gap:4px}
+ .airlines .bp-top-controls>*{font-size:10px;min-height:36px;padding:6px 8px;letter-spacing:0}
+ .airlines .bp-hero-lead{padding:18px 14px 14px}
+ .airlines .bp-hero-copy h1{font-size:clamp(32px,9vw,48px)}
+ .airlines .bp-no-fees,.airlines .bp-doc-title span+span,.airlines .bp-group-legend span+span{display:none}
+ .airlines .bp-desc{margin-bottom:0;line-height:1.42}
+ .airlines .bp-form-card{padding:14px}
+ .airlines .bp-field-grid{grid-template-columns:minmax(0,1fr)}
+ .airlines .bp-baggage-tags{gap:8px}
+ .airlines .bp-field select{font-size:14px}
+ .airlines .bp-doc-title{font-size:11px}
+ .airlines .bp-tag-option{font-size:13px;line-height:1.22}
+ .airlines .bp-submit-btn{white-space:normal}
+ .airlines .bp-consent-row{font-size:13px}
+ .airlines .bp-route-end strong{font-size:clamp(15px,4.7vw,21px)}
+ .airlines .bp-mono-val{white-space:normal}
+}
+@media(max-width:365px){
+ .airlines .bp-field select{font-size:13px;padding-left:6px}
+ .airlines .bp-top-controls>*{padding-inline:6px}
+}

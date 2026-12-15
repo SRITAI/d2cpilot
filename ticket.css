@@ -1,0 +1,66 @@
+.counter{width:min(90%,1110px);margin:0 auto}
+#return{font-size:15px;font-weight:800;letter-spacing:-.02em}
+#return:hover{color:var(--red)}
+.checkin{position:relative;isolation:isolate;padding:clamp(38px,4.6vw,72px) 0 30px}
+.checkin h1{font-size:clamp(43px,5.6vw,77px);margin:14px 0 16px}
+.checkin p{max-width:59%;font-size:17px;letter-spacing:-.02em}
+.checkin img{position:absolute;width:36%;max-height:108%;bottom:-10%;right:0;object-fit:contain;object-position:center bottom;z-index:-1}
+.ticket{position:relative;display:grid;grid-template-columns:56% 44%;background:#fffcf3;border:2px solid var(--ink);border-radius:16px;box-shadow:6px 7px var(--ink);isolation:isolate}
+.ticket:before,.ticket:after{content:"";width:28px;height:16px;position:absolute;left:calc(56% - 14px);background:var(--paper);border:2px solid;border-top:0;border-radius:0 0 99px 99px;top:-2px}
+.ticket:after{top:auto;bottom:-2px;transform:rotate(180deg)}
+.choose,.stub{padding:clamp(24px,3vw,38px);min-width:0}
+.stub{background:#ffcf35;border-radius:0 14px 14px 0;border-left:2px dashed #18161399}
+.ticket-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.ticket h2{font-size:clamp(24px,2.28vw,33px);letter-spacing:0}
+.optional,#count{font:700 12px var(--mono);letter-spacing:.01em;text-transform:uppercase}
+#count{border:1px solid;border-radius:3px;white-space:nowrap;padding:4px 7px;background:var(--paper)}
+.choices{display:grid;gap:10px}
+.option,.platforms label{cursor:pointer;display:flex;align-items:center;border:1px solid #18161352;background:white;min-width:0;border-radius:6px;gap:12px;padding:10px 14px;font-size:16px;font-weight:820;letter-spacing:-.02em}
+.option:has(:checked),.platforms label:has(:checked){background:#ffe792;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.option:hover,.platforms label:hover{border-color:var(--ink)}
+.option .mini{width:44px}
+.option small,.subchoice small{display:block;font-weight:500;font-size:13px;color:#484136;letter-spacing:0}
+input[type=checkbox]{flex:none;margin:0;width:19px;height:19px;accent-color:var(--ink);cursor:pointer}
+.option input{margin-left:auto}
+.subchoice{padding:1px 1px 6px}
+.platforms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.platforms label{font-size:14px;gap:7px;justify-content:center;flex:1;padding:10px 8px;min-height:43px}
+.platforms input{width:15px;height:15px}
+.stub>label{display:block;font-size:14px;font-weight:780;margin:13px 0 5px}
+.stub input{display:block;width:100%;border:1.5px solid;border-radius:5px;background:#fffef7;padding:11px 14px}
+.message{font-size:14px;margin:16px 0}
+.message summary{font-weight:800;display:flex;justify-content:space-between}
+.message summary:after{content:"+"}.message[open] summary:after{content:"−"}
+#text{white-space:pre-line;overflow-wrap:anywhere;background:#fff6;margin-top:8px;padding:10px}
+#whatsapp{display:flex;width:100%;gap:10px;padding-inline:10px;min-height:54px;font-size:clamp(14px,1.35vw,17px)}
+.hint,.direct,#copied{font-size:13px;text-align:center}
+.hint{margin:12px 0}
+.direct{border-top:1px dashed var(--rule);padding-top:12px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.direct a{font-weight:850;font-size:17px;white-space:nowrap}
+.direct button{font-weight:750;text-decoration:underline;min-height:34px}
+.check-foot{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;font:700 12px var(--mono);letter-spacing:.07em;margin:28px 0}
+.barcode{background:repeating-linear-gradient(90deg,#201a12 0 2px,transparent 2px 5px,#201a12 5px 6px,transparent 6px 8px,#201a12 8px 14px,transparent 14px 16px);width:95px;height:26px}
+@media(max-width:900px){
+ .counter{width:93%}.ticket{grid-template-columns:54% 46%}.ticket:before,.ticket:after{left:calc(54% - 14px)}
+ .option{padding:8px;gap:7px;font-size:15px}.option .mini{width:36px}
+ .platforms label{font-size:13px;gap:5px}.choose,.stub{padding:26px 18px}
+}
+@media(max-width:730px){
+ .counter{width:89%;max-width:510px}
+ #return{font-size:13px}.ticket{display:block;box-shadow:4px 5px}
+ .checkin{padding:32px 0 16px}.checkin p{font-size:14px;max-width:60%}
+ .checkin h1{font-size:9.6vw;margin:11px 0}
+ .checkin img{bottom:-4%;right:-4%;width:45%;max-height:55%;object-position:bottom right}
+ .stub{border-left:none;border-top:2px dashed #18161399;border-radius:0 0 14px 14px;position:relative}
+ .ticket:before,.ticket:after{display:none}
+ .stub:before,.stub:after{content:"";position:absolute;top:-15px;left:-2px;width:15px;height:28px;background:var(--paper);border:2px solid;border-left:none;border-radius:0 99px 99px 0}
+ .stub:after{left:auto;right:-2px;transform:rotate(180deg)}
+ .ticket-top{margin-bottom:17px;gap:5px}.ticket h2{font-size:clamp(18px,5.7vw,26px)}
+ .platforms label{padding-inline:3px;font-size:12px}.choose,.stub{padding:24px 13px}
+ .option small{font-size:12px}.option{line-height:1.3}.option small{margin-top:3px}
+ #count{font-size:10px;padding:4px}.barcode{width:13%}.check-foot{font-size:10px}
+}
+@media(max-width:370px){
+ .platforms label{font-size:11px}.option .mini{width:29px}.platforms input{width:13px;height:13px}
+ .option{font-size:14px}#whatsapp{font-size:13px;gap:6px}.direct{gap:6px}
+}

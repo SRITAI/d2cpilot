@@ -1,0 +1,492 @@
+.spire-flag-sprite {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url("assets/hero-spire-flag-sheet.webp");
+  background-size: 600% 400%;
+  background-repeat: no-repeat;
+  background-position: var(--spire-bg-x, 0%) var(--spire-bg-y, 0%);
+  pointer-events: none;
+}
+
+.spire-static-img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes planeChockNudge {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  22% { transform: translateX(-5px) rotate(-1.5deg); }
+  50% { transform: translateX(4px) rotate(1deg); }
+  75% { transform: translateX(-2px) rotate(-.6deg); }
+}
+.meta-reel-phone {
+  position: absolute;
+  left: 2%;
+  top: 1%;
+  width: 32%;
+  aspect-ratio: 1 / 2;
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+.meta-reel-phone:focus-visible { outline: 2px solid #164ab6; outline-offset: 6px; border-radius: 22px; }
+.meta-reel-phone:hover .meta-phone-tilt {
+  transform: rotate(-3deg) scale(1.025);
+}
+
+.meta-phone-tilt {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-5deg);
+  transform-origin: 48% 58%;
+  filter: drop-shadow(-8px 14px 18px rgba(20, 24, 39, .24));
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+
+.meta-reel-phone.is-whacked .meta-phone-tilt {
+  animation: phoneWhackJolt .44s cubic-bezier(.36, .07, .19, .97);
+}
+
+@keyframes phoneWhackJolt {
+  0% { transform: rotate(-5deg) translate3d(0, 0, 0) scale(1); }
+  16% { transform: rotate(-12deg) translate3d(-11px, 3px, 0) scale(.95, 1.03); }
+  38% { transform: rotate(-1deg) translate3d(5px, -2px, 0) scale(1.03, .97); }
+  62% { transform: rotate(-7.5deg) translate3d(-4px, 1px, 0) scale(.99); }
+  100% { transform: rotate(-5deg) translate3d(0, 0, 0) scale(1); }
+}
+
+/* Live Broadsheet Display clipped 1:1 inside Newspaper iPhone 17 Pro Max bezel */
+.meta-reel-screen {
+  position: absolute;
+  left: 10.1%;
+  top: 6.9%;
+  width: 79.8%;
+  height: 86.2%;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.65vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 2.2% 5.5% 5%;
+  color: #191613;
+  text-align: left;
+  background: #f2ece0 url("assets/newspaper-texture.webp") center / cover no-repeat;
+  box-shadow: inset 0 0 18px rgba(45, 38, 28, .18);
+}
+
+.mrs-ios-status {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: clamp(5.5px, .52vw, 7.5px);
+  font-weight: 850;
+  color: #1e1a16;
+  padding: 0 2px;
+  margin-bottom: 5%;
+}
+.mrs-ios-signals { letter-spacing: -.02em; }
+
+.mrs-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 0 3px;
+  border-top: 1px solid rgba(25, 22, 19, .35);
+  border-bottom: 1.5px solid rgba(25, 22, 19, .55);
+}
+.mrs-brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.mrs-avatar {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3fd4, #b23a32);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 9.5px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.mrs-meta-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.04;
+}
+.mrs-meta-txt strong {
+  font-family: "Agency FB", "Arial Narrow", sans-serif;
+  font-size: clamp(8px, .72vw, 10px);
+  font-weight: 850;
+  color: #151311;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mrs-meta-txt small {
+  font-family: var(--mono);
+  font-size: clamp(5px, .46vw, 6.2px);
+  color: rgba(25, 22, 19, .78);
+}
+.mrs-live-badge {
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  background: #b23a32;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: clamp(5px, .48vw, 6.5px);
+  font-weight: 850;
+  letter-spacing: .04em;
+  flex-shrink: 0;
+}
+
+.mrs-meme-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1 / .92;
+  border: 1.8px solid #1e1b17;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #1a1612;
+  box-shadow: 0 2px 6px rgba(24, 20, 16, .2);
+  flex-shrink: 0;
+}
+.leo-meme-sprite {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url("assets/meta-leo-sheet.webp");
+  background-size: 600% 400%;
+  background-repeat: no-repeat;
+  background-position: var(--leo-bg-x, 0%) var(--leo-bg-y, 0%);
+  filter: contrast(1.06) saturate(1.04);
+}
+.leo-meme-static {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.mrs-meme-tag {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 4.5px;
+  border-radius: 3px;
+  background: rgba(247, 242, 231, .94);
+  border: 1px solid #1e1b17;
+  color: #161411;
+  font-family: var(--mono);
+  font-size: clamp(4.5px, .45vw, 6px);
+  font-weight: 900;
+  letter-spacing: .03em;
+}
+
+.mrs-feed-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.5px;
+  animation: reelScrollBob 1.35s ease-in-out infinite alternate;
+}
+@keyframes reelScrollBob {
+  from { transform: translateY(1.5px); }
+  to { transform: translateY(-2px); }
+}
+
+.mrs-promo-tag {
+  padding: 1px 4.5px;
+  border-radius: 3px;
+  background: rgba(251, 191, 36, .75);
+  border: 1px solid rgba(25, 22, 19, .35);
+  color: #141827;
+  font-family: var(--mono);
+  font-size: clamp(5.5px, .54vw, 7px);
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.mrs-hook-title {
+  font-family: "Agency FB", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(11px, 1.15vw, 16px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: .01em;
+  color: #151311;
+}
+.mrs-hook-sub {
+  font-size: clamp(6.5px, .64vw, 8.5px);
+  font-weight: 700;
+  line-height: 1.18;
+  color: rgba(25, 22, 19, .82);
+}
+.mrs-kpi-pill {
+  margin-top: 1px;
+  padding: 1.5px 5px;
+  border-radius: 999px;
+  background: rgba(178, 58, 50, .14);
+  border: 1px solid rgba(178, 58, 50, .55);
+  color: #9e2820;
+  font-family: var(--mono);
+  font-size: clamp(6px, .58vw, 7.8px);
+  font-weight: 850;
+}
+
+.mrs-cta-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #1e3fd4;
+  border: 1px solid #1630a8;
+  color: #fff;
+  font-size: clamp(6px, .58vw, 7.5px);
+  font-weight: 850;
+}
+
+.mrs-progress-track {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 2.5px;
+  margin-top: 2px;
+  border-radius: 99px;
+  background: rgba(25, 22, 19, .18);
+  overflow: hidden;
+}
+.mrs-progress-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b23a32, #1e3fd4);
+}
+
+.meta-phone-chassis {
+  position: relative;
+  z-index: 4;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Chappal Guy Sprite Animator positioned to strike LEFT directly into Phone bezel */
+.meta-chappal-stage {
+  position: absolute;
+  left: 22%;
+  top: -7%;
+  width: 76%;
+  aspect-ratio: 380 / 504;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(20, 24, 39, .18));
+}
+.chappal-sprite {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url("assets/hero-chappal-sheet.webp");
+  background-size: 600% 400%;
+  background-repeat: no-repeat;
+  background-position: var(--chappal-bg-x, 0%) var(--chappal-bg-y, 0%);
+  pointer-events: none;
+}
+.chappal-static-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+.meta-arena-actors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.apron-meme-shake {
+  position: absolute;
+  z-index: 2;
+  left: 48.6907%;
+  top: 12%;
+  width: 15.7119%;
+  height: 63.2%;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: 50% 72%;
+  filter: contrast(1.03) saturate(.94);
+  will-change: transform;
+  animation: memeChachaShake .72s linear infinite;
+}
+.tom-scroll-btn {
+  position: absolute;
+  left: 80.6%;
+  top: -19.5%;
+  width: 11.8%;
+  aspect-ratio: 320 / 451;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 10px 14px rgba(24, 24, 20, .14));
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), filter .24s ease;
+}
+
+.tom-scroll-btn:hover,
+.tom-scroll-btn:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 14px 18px rgba(36, 69, 223, .22));
+  outline: none;
+}
+
+.tom-scroll-btn:focus-visible .tom-scroll-cue {
+  box-shadow: 0 0 0 3px rgba(36, 69, 223, .28), 0 6px 14px rgba(20, 24, 39, .14);
+}
+
+.tom-seat-shadow {
+  position: absolute;
+  left: 16%;
+  top: 70%;
+  width: 58%;
+  height: 9.5%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(24, 20, 16, .28) 0%, rgba(24, 20, 16, .10) 60%, transparent 80%);
+  pointer-events: none;
+}
+
+.tom-rig {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transform-origin: 48% 72.7%;
+  animation: tomIdleBreath 2.8s ease-in-out infinite;
+}
+
+.tom-body-img,
+.tom-arm-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tom-body-img { z-index: 2; }
+
+.tom-arm-img {
+  z-index: 3;
+  transform-origin: 65.62% 46.42%;
+  will-change: transform;
+  animation: tomScrollArm 1.15s cubic-bezier(.42, 0, .58, 1) infinite;
+}
+
+.tom-scroll-cue {
+  position: absolute;
+  left: 69%;
+  top: 20%;
+  width: 78%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.tom-scroll-text-img {
+  display: block;
+  width: 82%;
+  height: auto;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .65));
+}
+
+.tom-scroll-arrow {
+  display: block;
+  width: 18%;
+  height: auto;
+  flex: none;
+  animation: tomArrowBounce 1.15s ease-in-out infinite;
+}
+
+@keyframes tomIdleBreath {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-1.5px) scaleY(1.012); }
+}
+
+@keyframes tomScrollArm {
+  0%, 100% { transform: translate3d(0, -3px, 0) rotate(-12deg); }
+  42% { transform: translate3d(1px, 4px, 0) rotate(13deg); }
+  62% { transform: translate3d(0, 0px, 0) rotate(1deg); }
+  82% { transform: translate3d(1px, 4px, 0) rotate(13deg); }
+}
+
+@keyframes tomArrowBounce {
+  0%, 100% { transform: translateY(-1.5px); opacity: .75; }
+  42%, 82% { transform: translateY(2px); opacity: 1; }
+}
+
+@keyframes memeChachaShake {
+  0% { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1.01); }
+  10% { transform: translate3d(-3px, 1px, 0) rotate(-2.4deg) scale(1.025); }
+  20% { transform: translate3d(3.5px, -1px, 0) rotate(2.5deg) scale(1.03); }
+  30% { transform: translate3d(-3.5px, 1.5px, 0) rotate(-2.6deg) scale(1.02); }
+  40% { transform: translate3d(2.5px, .5px, 0) rotate(2deg) scale(1.035); }
+  50% { transform: translate3d(-2px, -1px, 0) rotate(-1.6deg) scale(1.015); }
+  60% { transform: translate3d(3px, 1.2px, 0) rotate(2.4deg) scale(1.03); }
+  70% { transform: translate3d(-3px, 0px, 0) rotate(-2.2deg) scale(1.02); }
+  80% { transform: translate3d(2px, -.8px, 0) rotate(1.8deg) scale(1.025); }
+  90% { transform: translate3d(-1.5px, 1px, 0) rotate(-1.2deg) scale(1.01); }
+  100% { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1.01); }
+}

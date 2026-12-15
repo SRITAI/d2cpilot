@@ -1,0 +1,183 @@
+/* Times of D2C Pilot. Load once, after cover.css, on the homepage. */
+#masthead .times-name {
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  width:5.54em;gap:.025em;font:900 clamp(29px,2.65vw,49px)/1 Georgia,"Times New Roman",serif;
+  color:#14110e;text-align:center;letter-spacing:0;white-space:nowrap;
+  border-bottom:clamp(3px,.33vw,6px) double #181612;padding:0 0 .07em;
+}
+#masthead .times-line {
+  display:flex;justify-content:center;align-items:center;gap:.44em;
+  font-size:.49em;letter-spacing:.012em;color:#991d14;
+}
+#masthead .times-line::before,#masthead .times-line::after {
+  content:"";background:var(--ink);height:max(1px,.09em);flex:1;
+}
+#masthead .times-title {
+  color:#10100e;letter-spacing:-.055em;word-spacing:.095em;line-height:.95;
+  transform:scaleY(1.24);transform-origin:center top;padding-bottom:.21em;
+  -webkit-text-stroke:.022em currentColor;
+}
+#masthead .masthead-inner{max-width:2000px}
+#masthead .masthead-paper{filter:drop-shadow(0 3px 1px #150e09ba)}
+#masthead .hire-ticket{isolation:isolate;background:none;filter:none}
+#masthead .hire-ticket::before{
+  position:absolute;content:"";inset:0;
+  background:url("assets/header2-hire-sticker.webp") center/100% 100% no-repeat;
+  filter:drop-shadow(0 3px 4px #1c120e40);pointer-events:none;
+}
+#masthead .hire-label,#masthead .hire-ticket b{position:relative;z-index:1}
+#masthead .hire-label{color:#fff9ea}
+#masthead .hire-ticket b{color:#ffdc49}
+@media(min-width:1101px){
+  #masthead{--m-bar:clamp(100px,6.9vw,128px)}
+  #masthead .batt-widget{width:clamp(142px,10vw,175px)}
+  #masthead .batt-screen{padding:2.3% 3% 1.6%}
+  #masthead .nav-link{font-size:clamp(18px,1.55vw,28px)}
+  #masthead .hire-ticket{width:clamp(143px,11.85vw,221px);height:auto;aspect-ratio:2.8}
+  #masthead .hire-label,#masthead .hire-ticket b{font-size:clamp(19px,1.6vw,30px)}
+  html:has(#masthead){scroll-padding-top:calc(clamp(100px,6.9vw,128px) + 18px)}
+}
+@media(min-width:721px) and (max-width:1100px){
+  #masthead .times-name{font-size:2.7vw}
+  #masthead .masthead-inner{gap:1.1vw;padding-inline:2.65vw}
+  #masthead .masthead-actions{gap:.85vw}
+  #masthead .nav-link{font-size:1.77vw;padding-inline:.38vw}
+  #masthead #menu>.nav-link::before{margin-inline:.85vw}
+  #masthead .batt-widget{width:14vw;max-width:138px}
+  #masthead .hire-ticket{width:14vw;height:5.05vw;gap:.4vw}
+  #masthead .hire-label,#masthead .hire-ticket b{font-size:1.85vw}
+}
+@media(max-width:720px){
+  #masthead .times-name{font-size:clamp(17px,5.24vw,28px)}
+  #masthead .masthead-inner{gap:4px;padding-inline:3vw}
+  #masthead .masthead-actions{gap:clamp(3px,1.55vw,10px)}
+  #masthead .batt-widget{width:min(23vw,95px)}
+  #masthead .batt-screen{padding:2.4% 2% 1%}
+  #masthead .batt-leds{gap:1px}
+  #masthead .hire-ticket{width:min(24vw,113px);min-height:40px;padding:2px;gap:1vw}
+  #masthead .hire-ticket::before{background-size:100% 86%}
+  #masthead .hire-label,#masthead .hire-ticket b{font-size:clamp(11px,3.4vw,16px)}
+  #masthead .burger{width:38px;height:44px}
+}
+@media(max-width:360px){
+  #masthead .times-name{font-size:5.1vw}
+  #masthead .masthead-actions{gap:3px}
+  #masthead .burger{width:34px;margin-right:0}
+  #masthead .batt-widget{width:22vw}
+}
+/* Only the scenery is flattened. The original sprite boxes, buttons and
+   character layers retain their HTML, original.css and cover.js controls. */
+#hero{background:#f8f1de url("assets/newspaper-texture.webp") 50% 50%/cover}
+#hero .print-cover{max-width:2100px;width:100%}
+#hero .hill-view{aspect-ratio:100/45.4;isolation:isolate}
+#hero .hill-view::before{
+  position:absolute;content:"";inset:0 0 auto;height:85%;z-index:-1;
+  background:url("assets/d2c-comic-backdrop.webp") center/100% 100% no-repeat;
+}
+#hero .comic-flight{position:absolute;left:11.6%;top:3.3%;width:36.8%;height:auto;pointer-events:none}
+#hero .hero-spire-stage{width:31.4%;left:-1.95%;top:1.6%;filter:drop-shadow(0 .26cqi .2cqi #23150940)}
+#hero .aviation-stage{width:35.3%;left:-3.35%;top:34.7%;transform:rotate(8deg)}
+#hero .aviation-hud{display:none}
+#hero .standing{
+  width:18%;left:27.25%;top:5.9%;
+  filter:drop-shadow(0 .19cqi 0 #fff5da) drop-shadow(.17cqi -.16cqi 0 #fff5da)
+    drop-shadow(-.19cqi 0 0 #fff5da) drop-shadow(.15cqi .33cqi .19cqi #1e121253);
+}
+#hero .hill{top:70.6%;left:-1%;width:102%;height:32%;filter:drop-shadow(0 -.12cqi 0 #251e14) drop-shadow(0 -.26cqi 0 #fff1d8)}
+#hero #boot-apron-img{height:100%;width:100%;filter:sepia(.19) brightness(1.04)}
+#hero .hill::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse 4% 4% at 32% 18%,#40261069,transparent),
+             radial-gradient(ellipse 4% 4% at 41% 14%,#40261066,transparent);
+}
+#hero .ground-stamp{top:37%;left:30%;font-size:1.84cqi;line-height:1.09;z-index:3;color:#b5281c}
+#hero .apron-meme-shake{width:15.5%;height:82%;left:49.5%;top:12%}
+#hero .tom-scroll-btn{width:8.9%;top:1.2%;left:81.7%;z-index:4}
+#hero .tom-rig{filter:drop-shadow(.18cqi -.15cqi 0 #fff1dc) drop-shadow(-.18cqi .08cqi 0 #fff1dc)}
+#hero .tom-scroll-cue{top:28%;background:#ffefd5;box-shadow:0 0 .35cqi .29cqi #ffefd5}
+#hero #pause-cover{top:4%;right:1.5%;padding:7px 11px;border-radius:4px;box-shadow:2px 2px 0 #17130e;background:#fff6de;border:1.5px solid #201814;transform:rotate(1.5deg)}
+#hero #pause-cover:hover{background:var(--yellow)}
+#hero .hero-meta-stopper{width:48%;right:3.7%;top:9.6%;grid-template-columns:53% 47%}
+#hero .news{aspect-ratio:1.05;z-index:2;filter:drop-shadow(.35cqi .72cqi .4cqi #1d100e5b)}
+#hero .news h2{font-size:5.17cqi}
+#hero .news strong{font-size:4.46cqi;letter-spacing:0}
+#hero .news-body p{font-size:3.05cqi;line-height:1.18}
+#hero .news a{font-size:3.02cqi}
+#hero .news-body .portrait{transform:translate(-4%,22%)}
+#hero .meta-stage-arena{isolation:isolate;aspect-ratio:1/1.03}
+#hero .comic-broadsheet{
+  position:absolute;inset:1% -.5% 1% -4%;z-index:-1;pointer-events:none;
+  background:#eee2cb url("assets/newspaper-texture.webp") center/cover;
+  transform:rotate(2.3deg);box-shadow:.75cqi 1.25cqi 1.8cqi #20130570;
+  color:#65523c;overflow:hidden;
+}
+#hero .comic-broadsheet::before{
+  content:"";position:absolute;inset:3% 4% 6%;
+  background:repeating-linear-gradient(0deg,#443a29aa 0 .22cqi,transparent .22cqi .85cqi),
+    repeating-linear-gradient(90deg,#665a423f 0 .3cqi,transparent .3cqi .7cqi);
+  mask-image:repeating-linear-gradient(90deg,#000 0 22.5%,transparent 22.5% 25%);opacity:.55;
+}
+#hero .comic-broadsheet span{
+  position:absolute;right:4%;top:3%;font:italic 800 5.4cqi/1 "Times New Roman",serif;
+  letter-spacing:-.035em;text-transform:uppercase;border-block:.3cqi solid;padding:.4cqi;
+  background:#e9ddc5;
+}
+#hero .meta-arena-actors{z-index:1}
+#hero .meta-ledge-hire-btn{width:104%;left:-3%}
+#hero .meta-reel-phone{left:3.8%;top:2.3%;width:42.4%}
+#hero .meta-chappal-stage{left:20.6%;top:0;width:79%}
+#hero .meta-stage-arena::after{z-index:3}
+#hero .comic-burst{
+  --burst-shape:polygon(50% 0,59% 18%,80% 7%,77% 28%,100% 29%,84% 48%,100% 61%,77% 65%,83% 92%,60% 80%,49% 100%,40% 81%,17% 92%,21% 71%,0 64%,14% 48%,0 32%,21% 30%,18% 8%,41% 19%);
+  position:absolute;top:-17%;right:-6%;width:54%;aspect-ratio:1;z-index:9;
+  background:#17130d;clip-path:var(--burst-shape);transform:rotate(-9deg);pointer-events:none;
+}
+#hero .comic-burst::before,#hero .comic-burst::after{content:"";position:absolute;inset:5%;background:#ed3221;clip-path:var(--burst-shape)}
+#hero .comic-burst::after{inset:12%;background:#ffcf15}
+@keyframes comic-contact {
+  0%{transform:rotate(-9deg)}
+  22%{transform:scale(1.38) rotate(7deg)}
+  70%{transform:scale(.92) rotate(-12deg)}
+  100%{transform:rotate(-9deg)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #hero .is-whacked .comic-burst{animation:comic-contact .44s ease-out}
+}
+@media(max-width:960px){
+  #hero .print-cover{width:100%;max-width:720px}
+  #hero .hill-view{aspect-ratio:100/90}
+  #hero .hill-view::before{height:84%;background-size:201% 100%;background-position:top left}
+  #hero .comic-flight{left:18%;top:4%;width:64%}
+  #hero .hero-spire-stage{width:60%;left:-4%;top:3%}
+  #hero .aviation-stage{width:70%;left:-6.5%;top:32.2%}
+  #hero .standing{width:35%;left:55%;top:8.4%}
+  #hero .hill{top:68%;left:-20%;width:166%;height:33%}
+  #hero .ground-stamp{top:51%;left:16.5%;font-size:3.68cqi}
+  #hero .apron-meme-shake{width:18%;height:70%;left:36%;top:26%}
+  #hero .tom-scroll-btn{width:9.1%;top:29%;left:55%}
+  #hero #pause-cover{font-size:10px;top:14px;padding:5px 6px}
+  #hero .hero-meta-stopper{position:relative;inset:auto;width:93%;margin:0 auto;padding:6% 0 4%}
+  #hero .hero-meta-stopper::before{
+    background:url("assets/d2c-comic-backdrop.webp") right center/212% 100%;
+    mask-image:none;opacity:1;inset:0 -4%;
+  }
+  #hero .news h2{font-size:5.35cqi}
+  #hero .news-body p{font-size:3.33cqi}
+  #hero .news a{font-size:3.65cqi;margin-top:3cqi}
+}
+@media(max-width:540px) {
+  #hero .comic-flight{width:59%;left:17%}
+  #hero .hero-meta-stopper{grid-template-columns:100%;width:100%;padding:7.5% 0 5%;gap:0;justify-items:center}
+  #hero .hero-meta-stopper::before{inset:0;background-size:auto 100%;background-position:90% center}
+  #hero .news{width:91%;aspect-ratio:1.36;transform:rotate(-.75deg)}
+  #hero .news h2{font-size:9.4cqi}
+  #hero .news strong{font-size:7.25cqi;margin-bottom:3.5cqi}
+  #hero .news-body{width:81%}
+  #hero .news-body p{font-size:5.25cqi}
+  #hero .news a{margin:2cqi 0 0 9%;font-size:5.45cqi}
+  #hero .meta-stage-arena{width:83%;margin-top:7%;left:1.4%}
+  #hero .comic-burst{top:-13%;width:49%}
+  #hero .mrs-meme-stage{aspect-ratio:1/.79}
+  #hero .mrs-cta-bar{display:flex}
+  #hero .printed-hire{font-size:8.8cqi}
+}

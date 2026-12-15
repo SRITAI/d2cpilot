@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free brand audit · D2C Airlines check-in</title>
+<meta name="description" content="Get a free review of your brand's ads and online store from D2CPilot.">
+<link rel="icon" href="assets/plane.svg">
+<link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=d2e">
+<link rel="stylesheet" href="boarding-pass.css?v=bp3">
+<link rel="stylesheet" href="flight-desk.css">
+<script src="boarding-pass-export.js?v=bp2" defer></script>
+<script src="flight-desk.js" defer></script>
+</head>
+<body class="airlines">
+<main class="checkin-page" aria-labelledby="checkin-title">
+<div class="bp-modal-topbar">
+      <div class="bp-airline-mark">
+        <img class="bp-wings-mini" src="assets/header-deco-wings.webp" width="96" height="40" alt="" aria-hidden="true">
+        <span class="bp-airline-name">D2C AIRLINES</span>
+        <span class="bp-powered-tag">Powered by D2CPilot</span>
+      </div>
+      <div class="bp-top-controls">
+        <button type="button" class="bp-sound-toggle" id="bp-sound-toggle" aria-pressed="true">SOUND: ON</button>
+        <a class="bp-close-btn" id="return-to-site" href="index.html">← Home</a>
+      </div>
+    </div>
+
+    <div id="bp-stage-checkin">
+      <div class="bp-hero-lead">
+        <div class="bp-hero-copy">
+          <h1 id="checkin-title">YOUR BRAND DESERVES <span class="bp-crimson">A BETTER FLIGHT.</span></h1>
+          <div class="bp-quote">“Still burning money on ads and calling it brand awareness?”</div>
+          <p class="bp-desc">Get a free brand audit. We’ll review your ads and store, flag where shoppers drop off and recommend what to fix first.</p>
+          <div class="bp-no-fees">No boarding fees. No boring presentations. No unnecessary turbulence.</div>
+        </div>
+        <div class="bp-pilot-desk-thumb" aria-hidden="true">
+          <img src="assets/boarding-pilot.webp" width="1611" height="976" alt="" loading="lazy">
+          <span class="bp-gate-chip">GATE ROI · CLASS: BUSINESS GROWTH · FARE ₹0.00</span>
+        </div>
+      </div>
+
+      <div class="bp-counter-grid">
+        <form method="post" action="/api/boarding-pass" class="bp-form-card" id="bp-checkin-form" novalidate>
+          <noscript>Enable JavaScript to preview and request a ticket.</noscript>
+          <div class="bp-doc-title">
+            <span>PASSENGER CHECK-IN · D2C-001</span>
+            <span>GURUGRAM DESK</span>
+          </div>
+
+          <input class="bp-hp" type="text" id="bp-hp-website" name="hpWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="bp-field-grid">
+            <div class="bp-field">
+              <label for="bp-name">PASSENGER NAME *</label>
+              <input type="text" id="bp-name" name="passengerName" placeholder="Your full name" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="bp-field">
+              <label for="bp-brand">BRAND NAME *</label>
+              <input type="text" id="bp-brand" name="brandName" placeholder="Your brand name" autocomplete="organization" maxlength="90" required>
+            </div>
+            <div class="bp-field is-full">
+              <label for="bp-location">BOARDING LOCATION *</label>
+              <input type="text" id="bp-location" name="boardingLocation" placeholder="Website URL or Instagram handle" autocomplete="url" maxlength="160" required>
+            </div>
+            <div class="bp-field">
+              <label for="bp-phone">CONTACT NUMBER *</label>
+              <input type="tel" id="bp-phone" name="contactNumber" placeholder="WhatsApp number" autocomplete="tel" maxlength="24" required>
+            </div>
+            <div class="bp-field">
+              <label for="bp-email">EMAIL ADDRESS *</label>
+              <input type="email" id="bp-email" name="email" placeholder="you@brand.com" autocomplete="email" maxlength="120" required>
+            </div>
+            <div class="bp-field is-full">
+              <label for="bp-spend">MONTHLY AD SPEND (Optional)</label>
+              <select id="bp-spend" name="adSpend">
+                <option value="">Select monthly spend range (optional)</option>
+                <option value="Not running ads yet">Not running ads yet</option>
+                <option value="Below ₹50,000">Below ₹50,000</option>
+                <option value="₹50,000 – ₹2 Lakhs">₹50,000 – ₹2 Lakhs</option>
+                <option value="₹2 – ₹5 Lakhs">₹2 – ₹5 Lakhs</option>
+                <option value="₹5 – ₹10 Lakhs">₹5 – ₹10 Lakhs</option>
+                <option value="₹10 Lakhs+">₹10 Lakhs+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bp-turbulence-group" role="group" aria-labelledby="bp-turb-label">
+            <div class="bp-group-legend" id="bp-turb-label">
+              <span>WHAT'S CAUSING TURBULENCE?</span>
+              <span>PICK ANY BAGGAGE TAGS</span>
+            </div>
+            <div class="bp-baggage-tags">
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="High Customer Acquisition Cost"><span class="bp-tag-check" aria-hidden="true"></span><span>High Customer Acquisition Cost</span></label>
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="Low ROAS"><span class="bp-tag-check" aria-hidden="true"></span><span>Low ROAS</span></label>
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="Poor Website Conversions"><span class="bp-tag-check" aria-hidden="true"></span><span>Poor Website Conversions</span></label>
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="Creative Fatigue"><span class="bp-tag-check" aria-hidden="true"></span><span>Creative Fatigue</span></label>
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="Marketplace Growth"><span class="bp-tag-check" aria-hidden="true"></span><span>Marketplace Growth</span></label>
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="Quick Commerce"><span class="bp-tag-check" aria-hidden="true"></span><span>Quick Commerce</span></label>
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="Scaling Issues"><span class="bp-tag-check" aria-hidden="true"></span><span>Scaling Issues</span></label>
+              <label class="bp-tag-option"><input type="checkbox" name="turbulence" value="Honestly, No Idea."><span class="bp-tag-check" aria-hidden="true"></span><span>Honestly, No Idea.</span></label>
+            </div>
+          </div>
+
+          <label class="bp-consent-row" for="bp-consent">
+            <input type="checkbox" id="bp-consent" name="consent" required>
+            <span>I agree to let D2CPilot contact me by WhatsApp and email regarding my FREE brand audit, as outlined in our <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a>.</span>
+          </label>
+
+          <div class="bp-form-error" tabindex="-1" id="bp-form-error" role="alert" hidden></div>
+
+          <div class="bp-submit-wrap">
+            <button type="submit" class="bp-submit-btn" id="bp-submit-btn" disabled>ISSUE MY FREE TICKET ✈</button>
+            <div class="bp-microcopy">Relax. We won't ask for your credit card. Your ad platforms already do that.</div>
+          </div>
+        </form>
+
+        <aside class="bp-desk-preview" aria-label="Live draft ticket preview">
+          <div class="bp-draft-band">
+            <strong>D2C AIRLINES</strong>
+            <span class="bp-draft-badge">DRAFT · UNCONFIRMED</span>
+          </div>
+          <div class="bp-draft-body">
+            <div class="bp-draft-row">
+              <small>PASSENGER</small>
+              <div id="bp-draft-passenger">AWAITING PASSENGER</div>
+            </div>
+            <div class="bp-draft-row">
+              <small>BRAND</small>
+              <div id="bp-draft-brand">YOUR BRAND NAME</div>
+            </div>
+            <div class="bp-draft-route">
+              <span>LOW ROAS</span>
+              <span>✈</span>
+              <span>SMARTER GROWTH</span>
+            </div>
+            <div class="bp-draft-specs">
+              <div class="bp-draft-row"><small>FLIGHT</small><div>D2C-001</div></div>
+              <div class="bp-draft-row"><small>SEAT / GATE</small><div>01A · ROI</div></div>
+              <div class="bp-draft-row"><small>FARE</small><div>₹0.00</div></div>
+            </div>
+            <div class="bp-draft-row">
+              <small>MONTHLY AD SPEND</small>
+              <div id="bp-draft-spend">Not specified</div>
+            </div>
+            <div class="bp-draft-row">
+              <small>TURBULENCE LOGGED</small>
+              <div id="bp-draft-turbulence">None tagged yet</div>
+            </div>
+          </div>
+          <div class="bp-draft-foot">Complete check-in to get your personalised boarding pass.</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="bp-printer-stage" id="bp-stage-printing" hidden aria-live="polite">
+      <div class="bp-printer-status" id="bp-printer-status">INITIALIZING ATB BOARDING PASS PRINTER...</div>
+      <div class="bp-printer-rig">
+        <div class="bp-printer-machine">
+          <img class="bp-printer-chassis" src="assets/bp-printer-chassis.webp" width="920" height="360" alt="" aria-hidden="true">
+          <span class="bp-printer-led" aria-hidden="true"></span>
+          <img class="bp-printer-frontlip" src="assets/bp-printer-frontlip.webp" width="920" height="360" alt="" aria-hidden="true">
+        </div>
+        <div class="bp-eject-window">
+          <div class="bp-emerging-card">
+            <div class="bp-em-head">
+              <span>D2C AIRLINES</span>
+              <span id="bp-em-booking">D2C-0000</span>
+            </div>
+            <div class="bp-em-fields">
+              <div><small>PASSENGER</small><strong id="bp-em-passenger">PASSENGER</strong></div>
+              <div><small>BRAND</small><strong id="bp-em-brand">BRAND</strong></div>
+            </div>
+            <div class="bp-ink-stamp-preview">
+              <strong>CONFIRMED</strong>
+              <span>D2C AIRLINES · CLEARED</span>
+            </div>
+          </div>
+        </div>
+        <img class="bp-wooden-stamp-rig" src="assets/bp-wooden-stamp.webp" width="340" height="340" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+    <div id="bp-stage-confirmed" hidden>
+      <div class="bp-success-banner">
+        <h2 id="bp-success-heading">WELCOME ABOARD!</h2>
+        <p><strong>Your brand has successfully checked in.</strong></p>
+        <p>Our crew will review your website, advertising strategy, creative direction and growth opportunities to identify what needs fixing and where your brand can improve.</p>
+        <div class="bp-success-quote">“Please keep your expectations high and your unnecessary ad spend low.”</div>
+      </div>
+
+      <div class="bp-pass-wrapper">
+        <div class="bp-pass-sheet" id="bp-pass-sheet">
+          <div class="bp-pass-gold-main">
+            <div class="bp-pass-airline">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 2.2 1.6 10.6l6.7 2.8 8.9-7-6.6 8.3 4.8 6.4 6.4-18.9Z"/></svg>
+              <span>D2C AIRLINES</span>
+            </div>
+            <span class="bp-pass-subtitle">OFFICIAL BRAND BOARDING PASS</span>
+          </div>
+
+          <div class="bp-pass-gold-stub">
+            <strong>D2C AIRLINES</strong>
+            <span>STUB / GATE COPY</span>
+          </div>
+
+          <div class="bp-pass-main-body">
+            <div class="bp-pm-row2">
+              <div class="bp-pm-field"><small>PASSENGER</small><strong id="bp-pass-passenger">—</strong></div>
+              <div class="bp-pm-field"><small>BRAND</small><strong id="bp-pass-brand">—</strong></div>
+            </div>
+
+            <div class="bp-pm-route">
+              <div class="bp-route-end"><small>FROM</small><strong>LOW ROAS</strong></div>
+              <div class="bp-route-flight-line" aria-hidden="true">
+                <i></i>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 2.2 1.6 10.6l6.7 2.8 8.9-7-6.6 8.3 4.8 6.4 6.4-18.9Z"/></svg>
+              </div>
+              <div class="bp-route-end bp-route-to"><small>TO</small><strong>SMARTER GROWTH</strong></div>
+            </div>
+
+            <div class="bp-pm-specs">
+              <div class="bp-pm-field"><small>FLIGHT</small><strong>D2C-001</strong></div>
+              <div class="bp-pm-field"><small>CLASS</small><strong>BUSINESS GROWTH</strong></div>
+              <div class="bp-pm-field"><small>SEAT</small><strong>01A</strong></div>
+              <div class="bp-pm-field"><small>GATE</small><strong>ROI</strong></div>
+              <div class="bp-pm-field"><small>FARE</small><strong>₹0.00</strong></div>
+            </div>
+
+            <div class="bp-pm-meta">
+              <div class="bp-pm-field"><small>BOARDING STATUS</small><span class="bp-status-txt">CONFIRMED</span></div>
+              <div class="bp-pm-field"><small>BOOKING ID</small><span class="bp-mono-val" id="bp-pass-booking">—</span></div>
+              <div class="bp-pm-field"><small>ISSUED ON</small><span class="bp-mono-val" id="bp-pass-issued">—</span></div>
+            </div>
+
+            <div class="bp-confirmed-overlay" aria-hidden="true">
+              <strong>CONFIRMED</strong>
+              <span>D2C AIRLINES · CLEARED</span>
+            </div>
+          </div>
+
+          <div class="bp-pass-stub-body">
+            <div class="bp-stub-field"><small>PASSENGER</small><strong id="bp-stub-passenger">—</strong></div>
+            <div class="bp-stub-field"><small>BRAND</small><strong id="bp-stub-brand">—</strong></div>
+            <div class="bp-stub-pair">
+              <div class="bp-stub-field"><small>FLIGHT</small><strong>D2C-001</strong></div>
+              <div class="bp-stub-field"><small>SEAT / GATE</small><strong>01A · ROI</strong></div>
+            </div>
+            <div class="bp-stub-field"><small>BOOKING ID</small><strong id="bp-stub-booking">—</strong></div>
+            <div class="bp-stub-codes">
+              <div class="bp-qr-box" id="bp-qr-mount"></div>
+              <div class="bp-stub-barcode-col">
+                <div class="bp-stub-barcode" aria-hidden="true"></div>
+                <span>REF ONLY · ZERO PII</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bp-pass-footer-main">
+            <strong>“Your brand is officially cleared for a reality check.”</strong>
+            <span>Complimentary digital brand audit. Not valid for actual air travel.</span>
+          </div>
+          <div class="bp-pass-footer-stub">POWERED BY D2CPILOT</div>
+        </div>
+      </div>
+
+      <div class="bp-action-row">
+        <div class="bp-download-split">
+          <button type="button" class="bp-btn-download-main" id="bp-download-png">DOWNLOAD TICKET (PNG)</button>
+          <button type="button" class="bp-btn-pdf-sub" id="bp-download-pdf" aria-label="Download boarding pass as PDF">PDF ↓</button>
+        </div>
+        <a href="https://wa.me/919992511325" class="bp-btn-whatsapp" id="bp-whatsapp-cta" target="_blank" rel="noopener noreferrer">CHAT WITH YOUR PILOT ↗</a>
+        <a class="bp-btn-home" href="index.html">BACK TO HOMEPAGE</a>
+      </div>
+
+      <div class="bp-telemetry-note" id="bp-telemetry-note" role="status"></div>
+    </div>
+</main>
+</body></html>

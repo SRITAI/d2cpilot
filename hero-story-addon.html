@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D2CPilot | Archived Hero Story Addon (Memes, Businessmen &amp; Animations)</title>
+  <link rel="stylesheet" href="styles.css?v=20261214z28">
+  <script src="script.js?v=20261214z28" defer></script>
+</head>
+<body class="hero-addon-preview">
+  <!--
+    =========================================================================
+    D2CPILOT HERO STORY ADDON ARCHIVE
+    File: hero-story-addon.html
+    Purpose: Holds all removed hero background marquee animations,
+             Before/After Drake meme cards, Walking/Flying 3D businessmen,
+             and Pilot Sonic Portal / Shockwave / Floating Code FX.
+    How to restore later:
+      1. Copy any section below (Part 1..4) back inside <section class="hero" id="hero">
+         in index.html (CSS and JS hooks already stay ready in styles.css & script.js).
+      2. Optionally restore the nav label "Before &amp; After" in <header>.
+    Preview standalone anytime at: /hero-story-addon.html
+    =========================================================================
+  -->
+  <main id="main" class="broadsheet-main">
+    <section class="hero" id="hero" aria-labelledby="hero-title" data-hero-phase="before">
+      <h1 id="hero-title" class="sr-only">D2CPilot Hero Story Addon Archive</h1>
+
+      <!-- [PART 1] HERO MOVING BACKGROUND TEXT MARQUEE -->
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="marquee-row marquee-row-1">
+          <div class="marquee-track">
+            <span>MEET YOUR D2C PILOT &middot; WHO IS D2CPILOT &middot; SCALE WHAT WORKS &middot;&nbsp;</span>
+            <span>MEET YOUR D2C PILOT &middot; WHO IS D2CPILOT &middot; SCALE WHAT WORKS &middot;&nbsp;</span>
+          </div>
+        </div>
+        <div class="marquee-row marquee-row-2">
+          <div class="marquee-track">
+            <span>META ADS &middot; GOOGLE ADS &middot; AMAZON ADS &middot; QUICK COMMERCE &middot; AI VIDEOS &middot;&nbsp;</span>
+            <span>META ADS &middot; GOOGLE ADS &middot; AMAZON ADS &middot; QUICK COMMERCE &middot; AI VIDEOS &middot;&nbsp;</span>
+          </div>
+        </div>
+        <div class="marquee-row marquee-row-3">
+          <div class="marquee-track">
+            <span>CUT LOW-QUALITY MARKETING &middot; WEBSITE &amp; APP DEVELOPMENT &middot; CREATIVE TESTING &middot;&nbsp;</span>
+            <span>CUT LOW-QUALITY MARKETING &middot; WEBSITE &amp; APP DEVELOPMENT &middot; CREATIVE TESTING &middot;&nbsp;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- [PART 2] BEFORE (WITHOUT US) & AFTER (WITH US) DRAKE MEME CARDS & CONDUITS -->
+      <div class="hero-before-after" aria-label="Before and after D2CPilot comparison">
+        <svg class="hero-conduits" viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="conduitLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ef533c" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#ef533c" stop-opacity=".06"/>
+            </linearGradient>
+            <linearGradient id="conduitRightGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2445df" stop-opacity=".18"/>
+              <stop offset="55%" stop-color="#1076e8" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity=".85"/>
+            </linearGradient>
+          </defs>
+          <path class="conduit-path conduit-left" d="M 155 210 Q 345 355 565 380" stroke="url(#conduitLeftGrad)" stroke-width="2.5" stroke-dasharray="6 9" fill="none"/>
+          <path class="conduit-path conduit-right" d="M 635 380 Q 845 315 1045 205" stroke="url(#conduitRightGrad)" stroke-width="3" stroke-dasharray="10 10" fill="none"/>
+        </svg>
+
+        <div class="ba-collage ba-collage-without" id="ba-without">
+          <button type="button" class="ba-collage-btn" id="btn-hero-before" aria-label="Preview before D2CPilot state">
+            <span class="ba-collage-head">
+              <span class="ba-collage-script">before</span>
+              <span class="ba-collage-banner">WITHOUT US</span>
+            </span>
+            <svg class="ba-collage-curve" viewBox="0 0 110 80" fill="none" aria-hidden="true">
+              <path d="M58 6C16 26 8 52 34 74" stroke="#ef533c" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span class="ba-collage-frame">
+              <span class="ba-collage-aura" aria-hidden="true"></span>
+              <span class="ba-collage-square"></span>
+              <img src="assets/drake-without-us.png" alt="Disapproving gesture representing stagnant ad performance without D2CPilot" width="593" height="576">
+            </span>
+            <span class="ba-metrics ba-metrics-before" aria-hidden="true">
+              <span class="ba-pill ba-pill-bad"><span class="ba-val" id="cpa-before">&#8593; &#8377;920 CPA</span></span>
+              <span class="ba-pill ba-pill-bad"><span class="ba-val" id="roas-before">0.8x ROAS</span></span>
+              <span class="ba-sparkline ba-sparkline-bad"><i></i><i></i><i></i><i></i></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="ba-collage ba-collage-with" id="ba-with">
+          <button type="button" class="ba-collage-btn" id="btn-hero-after" aria-label="Trigger D2CPilot transformation and winged launch">
+            <span class="ba-collage-head">
+              <span class="ba-collage-script">after</span>
+              <span class="ba-collage-banner">WITH US</span>
+            </span>
+            <svg class="ba-collage-curve" viewBox="0 0 110 80" fill="none" aria-hidden="true">
+              <path d="M52 6C94 26 102 52 76 74" stroke="#1076e8" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span class="ba-collage-frame">
+              <span class="ba-collage-aura" aria-hidden="true"></span>
+              <span class="ba-star-burst" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="ba-collage-square"></span>
+              <img src="assets/drake-with-us.png" alt="Approving smile and point representing winning campaign performance with D2CPilot" width="598" height="596">
+            </span>
+            <span class="ba-metrics ba-metrics-after" aria-hidden="true">
+              <span class="ba-pill ba-pill-good"><span class="ba-val" id="cpa-after">&#8595; &#8377;340 CPA</span></span>
+              <span class="ba-pill ba-pill-good"><span class="ba-val" id="roas-after">3.8x ROAS &#8593;</span></span>
+              <span class="ba-sparkline ba-sparkline-good"><i></i><i></i><i></i><i></i></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- [PART 3] WALKING SAD BUSINESSMAN -> FLYING WINGED BUSINESSMAN + CONTRAIL & SPARKLES -->
+      <div class="founder-journey" aria-hidden="true">
+        <svg class="flight-contrail" id="flight-contrail" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="contrailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2445df" stop-opacity="0"/>
+              <stop offset="28%" stop-color="#2445df" stop-opacity=".46"/>
+              <stop offset="70%" stop-color="#1076e8" stop-opacity=".82"/>
+              <stop offset="100%" stop-color="#6ee7ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="contrail-glow" d="M 590 450 Q 830 420 1180 215" stroke="url(#contrailGrad)" stroke-width="34" fill="none" stroke-linecap="round"/>
+          <path class="contrail-ribbon" d="M 590 462 Q 835 440 1180 245" stroke="url(#contrailGrad)" stroke-width="2.5" stroke-dasharray="22 14" fill="none" stroke-linecap="round"/>
+          <path class="contrail-core" id="contrail-core" d="M 590 450 Q 830 420 1180 215" stroke="url(#contrailGrad)" stroke-width="5.5" stroke-dasharray="14 10" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <div class="flight-sparkles" id="flight-sparkles">
+          <span class="sparkle s1"></span>
+          <span class="sparkle s2"></span>
+          <span class="sparkle s3"></span>
+          <span class="sparkle s4"></span>
+          <span class="sparkle s5"></span>
+          <span class="sparkle s6"></span>
+        </div>
+
+        <div class="founder-walker" id="founder-walker">
+          <div class="founder-bob" id="founder-bob">
+            <div class="founder-torso-lean" id="founder-torso-lean">
+              <div class="walker-head-metrics" aria-hidden="true">
+                <span class="head-badge head-badge-bad hb1">CTR 0.4% &#8595;</span>
+                <span class="head-badge head-badge-bad hb2">NET LOSS</span>
+                <span class="head-badge head-badge-bad hb3">CPA &#8377;920 &#8593;</span>
+                <span class="head-badge head-badge-bad hb4">CPM &#8593;&#8593;</span>
+              </div>
+
+              <div class="founder-walk-legs" id="founder-walk-legs"></div>
+              <img class="founder-layer founder-pelvis" src="assets/founder-pelvis.png" alt="" width="657" height="1043">
+              <img class="founder-layer founder-torso" src="assets/founder-torso.png" alt="" width="657" height="1043">
+
+              <div class="founder-arm founder-arm-box">
+                <img class="founder-layer" src="assets/founder-arm-box-sad.png" alt="" width="657" height="1043">
+              </div>
+
+              <div class="founder-arm founder-arm-phone">
+                <img class="founder-layer" src="assets/founder-arm-phone-sad.png" alt="" width="657" height="1043">
+                <div class="walk-stress-pings" aria-hidden="true">
+                  <span class="stress-ping sp1">-ROAS</span>
+                  <span class="stress-ping sp2">!</span>
+                </div>
+              </div>
+
+              <div class="founder-head">
+                <img class="founder-layer" src="assets/founder-head-sad.png" alt="" width="657" height="1043">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-flyer" id="founder-flyer">
+          <div class="founder-flyer-aura" aria-hidden="true"></div>
+          <div class="flyer-head-metrics" aria-hidden="true">
+            <span class="head-badge head-badge-good hw1">CTR 4.2% &#8593;</span>
+            <span class="head-badge head-badge-good hw2">CVR 4.8% &#8593;</span>
+            <span class="head-badge head-badge-profit hw3">+PROFIT SCALE</span>
+            <span class="head-badge head-badge-good hw4">LOW CPA &#8595;</span>
+          </div>
+          <div class="founder-flyer-inner">
+            <div class="founder-wings" id="founder-wings"></div>
+            <img class="founder-layer founder-flying-body" src="assets/founder-flying-body.png" alt="" width="853" height="824">
+          </div>
+        </div>
+      </div>
+
+      <!-- [PART 4] PILOT SONIC PORTAL, SHOCKWAVE RINGS & FLOATING MACBOOK CODE FX -->
+      <div class="hero-visual">
+        <div class="pilot-portal" id="pilot-portal" aria-hidden="true">
+          <div class="portal-core-glow"></div>
+          <div class="portal-ring-outer"></div>
+          <div class="portal-ring-inner"></div>
+        </div>
+        <div class="pilot-shockwave" id="pilot-shockwave" aria-hidden="true">
+          <span class="shockwave-flare"></span>
+          <span class="shockwave-ring shockwave-ring-1"></span>
+          <span class="shockwave-ring shockwave-ring-2"></span>
+          <span class="shockwave-ring shockwave-ring-3"></span>
+        </div>
+        <div class="hero-pilot-wrap">
+          <img id="hero-pilot-img" src="assets/pilot-hero-macbook-back.png" alt="" width="655" height="1285">
+          <div class="pilot-code-fx" aria-hidden="true">
+            <span class="macbook-screen-glow"></span>
+            <span class="code-token ct1">&lt;/&gt;</span>
+            <span class="code-token ct2">{ }</span>
+            <span class="code-token ct3">scale()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [PART 5] BROADSHEET EDITORIAL CONTENT ARCHIVE (Removed from clean index.html paper canvas) -->
+    <section class="giant-newspaper-stage" aria-label="Archived D2CPilot Broadsheet Articles" data-paper-state="expanded">
+      <article class="broadsheet-window">
+        <div class="broadsheet-sheet">
+          <header class="broadsheet-masthead-full zine-masthead">
+            <div class="zine-top-band">
+              <p class="zine-brand-stamp" aria-hidden="true">D2CPILOT</p>
+              <div class="zine-tagline-group">
+                <p class="zine-tagline">READY TO SCALE YOU</p>
+              </div>
+              <div class="zine-ear-group">
+                <span class="zine-vol-tag">VOL. IV &middot; DAILY PRESS</span>
+              </div>
+            </div>
+            <div class="zine-navy-rule" aria-hidden="true"></div>
+            <p class="broadsheet-title" aria-hidden="true">THE D2CPILOT CHRONICLE</p>
+          </header>
+          <div class="zine-collage-canvas">
+            <div class="zine-scraps-cluster">
+              <article class="zine-scrap zine-scrap-audit">
+                <div class="scrap-audit-body">
+                  <div class="scrap-audit-copy">
+                    <span class="bs-stamp bs-stamp-coral">AUTOPSY REPORT</span>
+                    <h3>Why Old Ads Miss</h3>
+                    <figure class="halftone-clip halftone-clip-left">
+                      <img src="assets/drake-without-us.png" alt="Old stagnant campaign look" width="593" height="576">
+                      <figcaption>FIG A. &#8377;920 CPA WASTE</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
+              <article class="zine-scrap zine-scrap-news">
+                <div class="scrap-news-body">
+                  <h2>LOW-QUALITY MARKETING CRUSHED; ONLY WINNERS SCALE</h2>
+                  <figure class="halftone-clip halftone-clip-right">
+                    <img src="assets/drake-with-us.png" alt="High-intent scalable campaign look" width="598" height="596">
+                    <figcaption>FIG B. &#8377;340 CPA SCALE</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

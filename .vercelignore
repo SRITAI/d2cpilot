@@ -1,0 +1,10 @@
+/.env
+/.env.*
+/private/
+/supabase/
+/server.mjs
+/BOARDING-PASS-SETUP.md
+/hero-story-addon.html
+/cover.js
+/boarding-pass.js
+/assets/layers/
