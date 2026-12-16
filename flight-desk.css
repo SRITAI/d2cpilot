@@ -22,6 +22,9 @@ body.airlines{min-height:100vh;background:#f8f1df;overflow-wrap:anywhere;color:#
 .airlines .bp-top-controls>*{white-space:nowrap;min-height:40px}
 .airlines input:focus-visible,.airlines button:focus-visible,.airlines a:focus-visible{outline:2px solid #0655af;outline-offset:2px}
 .airlines .bp-tag-option:focus-within{outline:2px solid #1458b5;outline-offset:2px}
+.checkin-foot{margin-top:clamp(24px,3vw,40px);padding-top:16px;border-top:2px dashed #17130d45;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;font:700 13px/1.4 Consolas,"Courier New",monospace;letter-spacing:.03em;color:#3d3225}
+.checkin-foot a{color:#18130e;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.checkin-foot a:hover{color:#b52317}
 @media(max-width:959px){
  .airlines .bp-counter-grid{grid-template-columns:1fr}
  .airlines .bp-hero-lead{grid-template-columns:1fr}

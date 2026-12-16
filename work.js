@@ -11,8 +11,17 @@ function site(i){
  $('#category').textContent='0'+(i+1)+' / 03   •   '+cat;
  $('#client').textContent=name;$('#caption').textContent=desc;$('#visit').href='https://'+url+'/';$('#url').textContent=url;
  document.querySelectorAll('.screen').forEach((el,m)=>{
- el.setAttribute('role','img');el.setAttribute('aria-label',name+' '+(m?'mobile':'desktop')+' mockup');
- el.innerHTML=i===0?img('hgk-logo-dark-gold.png','hglogo')+img('hgk-hero-sofa.png','sofa'):i===1?'<b>Tomber Amoureux</b><div>'+img('dionne-3.jpg')+(m?'':img('dionne-4.jpg'))+'</div>':'<b>healthylane.</b>'+img('hl-banner-liver-'+(m?'mobile':'desktop-v2')+'.webp');
+ el.tabIndex=0;
+ el.setAttribute('role','region');
+ el.setAttribute('aria-label',name+' '+(m?'mobile':'desktop')+' scrollable portfolio walkthrough');
+ const hero=i===0?img('hgk-hero-sofa.png','preview-sofa'):i===1?img('dionne-3.jpg'):img('hl-banner-liver-'+(m?'mobile':'desktop-v2')+'.webp');
+ const detail=i===0?img('hgk-hero-stage.webp'):i===1?img('dionne-4.jpg'):img('hl-banner-liver-'+(m?'desktop-v2':'mobile')+'.webp');
+ const labels=[['Living room furniture','Explore the furniture collection'],['The dress collection','A closer look at the details'],['Daily wellness','Explore the wellness range']][i];
+ el.innerHTML=`<article class="walk"><div class="walk-mast">${i===0?img('hgk-logo-dark-gold.png'):name}</div>
+ <section class="walk-hero">${hero}</section>
+ <section class="walk-detail"><h3>${labels[0]}</h3>${detail}</section>
+ <section class="walk-end"><p>${labels[1]}</p><a href="https://${url}/" target="_blank" rel="noopener">Visit live website ↗</a></section></article>`;
+ el.scrollTop=0;
  });
 }
 function group(s,fn){const list=[...document.querySelectorAll(s+' button')];list.forEach((btn,i)=>btn.onclick=()=>{list.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));fn(i)})}

@@ -46,6 +46,7 @@
 #contact .hub-index a{display:block;width:fit-content;padding:5px 0;font-weight:600}
 #contact .hub-index a:hover,#contact .hub-foot a:hover{color:var(--sun);text-decoration:underline;text-underline-offset:4px}
 #contact .hub-index .hub-phone{font:400 clamp(26px,2.3vw,35px)/1.2 var(--type)}
+#contact .hub-index .hub-email{font:700 clamp(17px,1.35vw,21px)/1.35 "DM Sans",sans-serif;color:var(--cream);text-decoration:underline;text-decoration-color:#fffaea66;text-underline-offset:4px;overflow-wrap:anywhere}
 #contact address{font-style:normal;color:#ede5d4;margin:8px 0}
 #contact .hub-map{color:var(--sun);text-decoration:underline;text-underline-offset:4px}
 #contact .hub-foot{border-top:1px dashed #fffaea70;padding-top:22px;font-size:14px;gap:clamp(20px,4vw,65px)}

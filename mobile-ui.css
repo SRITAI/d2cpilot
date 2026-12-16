@@ -1,0 +1,503 @@
+/* Mobile edition. Load after the existing page styles. */
+@media (max-width: 720px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html:has(#masthead) { scroll-padding-top: calc(var(--gc-h, 108px) + 16px); }
+  :where(button, a, summary, label) { touch-action: manipulation; }
+  :where(input, textarea, select) { font-size: 16px; }
+  body :is(a, button, summary, input, select):focus-visible {
+    outline: 3px solid #1357b0;
+    outline-offset: 3px;
+  }
+  #masthead .burger {
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    gap: 5px;
+  }
+  #masthead #menu {
+    max-height: calc(100dvh - var(--m-bar) - 12px);
+    overscroll-behavior: contain;
+    padding: 8px 5% 16px;
+  }
+  #masthead .nav-link { min-height: 50px; padding: 12px 6px; font-size: 22px; }
+  #masthead .clip-item { min-height: 54px; padding-block: 10px; }
+  #masthead .clip-copy strong { font-size: 17px; }
+  #masthead .clip-copy small { font-size: 14px; line-height: 1.35; }
+  #masthead .clipping-dropdown { max-width: 100%; }
+  #masthead #header-hire { width: 98px; height: 44px; }
+  #masthead #header-hire .hire-label, #masthead #header-hire b { font-size: 16px; }
+  #masthead .free-ticket-cta { width: 110px; height: 44px; }
+  #masthead .ftc-label { font-size: 16px; }
+  #masthead .ftc-plane-row { display: flex; }
+  #masthead .ftc-body { padding: 4px 25% 6px 7%; }
+  #masthead .batt-widget { width: 78px; }
+  #hero #pause-cover {
+    font-size: 12px;
+    top: 10px;
+    right: 10px;
+    padding: 8px;
+  }
+  #hero #pause-cover::after, #hero .ad-zoom::after {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+  }
+
+  /* Typeset the ad copy in normal flow so that changing the platform can add lines. */
+  #hero #hero-meta-stopper {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: center;
+    gap: 12px;
+    padding-block: 22px;
+  }
+  #hero #hero-meta-stopper .fa-story {
+    width: min(93%, 450px);
+    aspect-ratio: auto;
+    padding: 6% 6% 7%;
+    transform: none;
+    filter: drop-shadow(1px 3px 2px #281f1636);
+  }
+  #hero #hero-meta-stopper .fa-arena {
+    width: min(91%, 440px);
+    aspect-ratio: 1.095;
+    margin: 0;
+    align-self: start;
+  }
+  #hero .fa-story :is(h2,.fa-tabs,.fa-words,h3,.fa-fix),
+  #hero #hero-meta-stopper .fa-words p {
+    position: relative;
+    inset: auto;
+    height: auto;
+    width: auto;
+  }
+  #hero .fa-story h2 { font-size: 11.4cqi; padding-bottom: 7px; }
+  #hero .fa-tabs { margin: 12px 0 16px; gap: 6px; }
+  #hero .fa-tabs button {
+    font-size: clamp(14px,5cqi,18px);
+    min-height: 44px;
+    border-width: 1.5px;
+    letter-spacing: -.025em;
+  }
+  #hero .fa-tabs button::before { inset: 0; }
+  #hero #hero-meta-stopper .fa-words h3 {
+    font-size: min(12.9cqi,49px);
+    line-height: 1.12;
+  }
+  #hero #hero-meta-stopper .fa-words p {
+    width: 68%;
+    font: 650 16px/1.38 var(--body);
+    margin: 14px 0;
+    letter-spacing: -.02em;
+  }
+  #hero #hero-meta-stopper .fa-pic { width: 35%; right: 0; bottom: 2%; }
+  #hero .fa-fix { min-height: 46px; font-size: 22px; padding: 7px 15px; }
+  #hero .fa-arena .ad-zoom { font-size: 14px; min-height: 36px; padding: 6px 10px; }
+  body:has(#ad-lens[open]) { overflow: hidden; }
+  #ad-lens { padding: 10px 12px; }
+  #ad-lens .lens-tabs button, #ad-lens .lens-top button { min-height: 44px; }
+  #ad-lens .lens-top button { min-width: 44px; }
+  #ad-lens .lens-view { width: min(96%, max(180px, calc(46dvh - 80px))); }
+
+  /* The illustration remains interactive. Move its paragraph to the caption row. */
+  .flightbar .wrap { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .flightbar .wrap a {
+    min-height: 60px;
+    line-height: 1.25;
+    padding: 11px 10px;
+    font-size: clamp(15px,4.4vw,20px);
+    gap: 6px;
+  }
+  .flightbar .wrap a:nth-child(odd) { border-right: 1px dashed #ffffff52; }
+  .flightbar .wrap small { color: #ffda52; }
+  #deck { padding-block: 38px 28px; }
+  #deck .deck-head { display: block; }
+  #deck .deck-head p { margin-top: 14px; font-size: 17px; line-height: 1.5; }
+  #qcom-services-row { gap: 32px; margin-top: 22px; }
+  #deck .svc-interactive-card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-items: end;
+    scroll-margin-top: 8px;
+  }
+  #deck .svc-object-stage, #deck .svc-desk-shadow { grid-area: 1 / 1; }
+  #deck .svc-object-stage { width: 100%; margin-inline: auto; }
+  #deck #qcom-bag-hang { width: 90%; }
+  #deck .svc-interactive-card > .qcom-bag-copy {
+    grid-row: 2;
+    max-width: none;
+    margin: 22px 0 0;
+    padding: 0 3% 21px;
+    font: 650 clamp(16px,4.45vw,19px)/1.45 var(--body);
+    text-align: center;
+    text-wrap: balance;
+    border-bottom: 1.5px dashed #21150c69;
+  }
+  #deck .qcom-bag-actions { padding: 0; }
+  #deck .svc-ink-cta {
+    display: inline-flex;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 2cqi;
+    color: #fffaed;
+    background: #a92719;
+    border-radius: 4px;
+    box-shadow: 2px 3px 0 #2d1e12;
+    mix-blend-mode: normal;
+    font-size: 6.3cqi;
+    transform: rotate(-1deg);
+  }
+  #deck .svc-cta-underline { display: none; }
+  #deck .webdev-hire-btn { font-size: 5.1cqi; min-height: 38px; }
+  #deck .webdev-bag-print { height: 38%; }
+  #deck .webdev-banner { font-size: 3.45cqi; }
+  #deck .aivideo-banner, #deck .qcom-bag-banner:not(.webdev-banner) { font-size: 4.55cqi; }
+  #deck .webdev-speech-bubble p { font-size: max(12px,3.6cqi); }
+  #deck .qcom-bag-print, #deck .aivideo-bag-print { gap: 3cqi; }
+}
+@media (max-width: 600px) {
+  /* Keep the sound and menu controls above the ticket, battery and Hire Now. */
+  #masthead { --m-bar: 109px; }
+  #masthead .masthead-inner {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 96px;
+    grid-template-rows: 48px 54px;
+    align-content: center;
+    justify-items: start;
+    padding: 0 4%;
+    gap: 0;
+  }
+  #masthead .print-block { width: min(100%, 283px); }
+  #masthead .masthead-actions {
+    position: static;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 445px;
+    justify-self: center;
+    gap: 6px;
+  }
+  #masthead .burger { position: absolute; top: 6px; right: 3%; }
+  body #d2c-sound-toggle {
+    top: 6px;
+    right: calc(3% + 46px);
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+    z-index: 102;
+    padding: 0;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #211a14;
+  }
+  body #d2c-sound-toggle svg { width: 21px; height: 21px; }
+  body #d2c-sound-toggle .d2c-sfx-lbl { display: none; }
+  #masthead .free-ticket-cta { width: min(34%, 140px); }
+  #masthead .batt-widget { width: min(23%, 80px); }
+  #masthead #header-hire { width: min(32%, 128px); }
+  #masthead .ftc-label, #masthead #header-hire .hire-label {
+    font-size: clamp(14px,4.25vw,20px);
+  }
+  #masthead .masthead-corner { width: 22px; height: 22px; }
+  #masthead .masthead-paper { clip-path: none; }
+}
+@media (max-height: 485px) and (max-width: 720px) {
+  #masthead { position: relative; }
+  html:has(#masthead) { scroll-padding-top: 8px; }
+  body #d2c-sound-toggle { position: absolute; }
+  #masthead #menu { max-height: calc(100dvh - 12px); }
+}
+
+@media (max-width: 760px) {
+  /* Stack the ad copy and use the space beside the phone for the gauges. */
+  #ads { width: min(95%, 510px); margin: 8px auto 42px; }
+  #ads .case {
+    grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+    grid-template-areas:
+      "intro intro"
+      "channels channels"
+      "creative meters"
+      "state state"
+      "switches switches"
+      "details details";
+    gap: 0;
+    padding: 9% 7% 11%;
+  }
+  #ads .copy { grid-area: intro; text-align: center; padding: 0 0 15px; }
+  #ads .plate { font-size: 12px; }
+  #ads h2 { margin-block: 8px; font-size: min(9.7cqi, 48px); line-height: 1.12; }
+  #ads h2 br { display: none; }
+  #ads .mission { font-size: clamp(14px,4.4cqi,19px); padding: 5px 9px; }
+  #ads .case .copy p {
+    display: block;
+    margin: 11px auto 0;
+    font: 600 16px/1.4 var(--body);
+    text-wrap: balance;
+  }
+  #ads .case .copy p + p { margin-top: 2px; }
+  #ads #run-ads { font-size: 22px; min-height: 44px; margin-top: 6px; text-decoration: underline; text-underline-offset: 4px; }
+  #ads .case .instruments { display: contents; color: #fff8e8; font: 700 13px/1.3 var(--mono); }
+  #ads .lamp { display: none; }
+  #ads .channels, #ads .dials, #ads .switches, #ads .readout, #ads .status {
+    margin: 0;
+    background: #211f1b;
+    min-width: 0;
+  }
+  #ads .channels {
+    grid-area: channels;
+    gap: 7px;
+    padding: 11px 9px 15px;
+    border-radius: 12px 12px 0 0;
+  }
+  #ads .channels button {
+    font-size: clamp(14px,3.85cqi,16px);
+    line-height: 1.2;
+    min-height: 58px;
+    padding: 5px 0;
+  }
+  #ads .studio {
+    grid-area: creative;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    height: auto;
+    padding: 6% 6% 6% 9%;
+    background: #211f1b;
+    align-self: stretch;
+  }
+  #ads .studio .mock { width: 100%; transform: rotate(-2deg); border-width: 2.5cqi; border-radius: 10cqi; }
+  #ads .dials {
+    grid-area: meters;
+    grid-template-columns: minmax(0,1fr);
+    padding: 8px 12% 8px 6%;
+    gap: 12px;
+    align-self: stretch;
+    align-items: center;
+  }
+  #ads .dial { width: 100%; max-width: 98px; font-size: clamp(12px,3.45cqi,15px); }
+  #ads .status { grid-area: state; padding: 8px; color: #ffdf62; }
+  #ads .alert .status { color: #ffac93; }
+  #ads .switches { grid-area: switches; padding: 4px 12px 13px; gap: 5%; }
+  #ads #flip { font-size: 14px; min-height: 48px; padding: 6px; line-height: 1.15; }
+  #ads .switches label { font-size: 12px; gap: 0; }
+  #ads .switches input { height: 36px; }
+  #ads .readout {
+    grid-area: details;
+    padding: 14px;
+    background: #101511;
+    font-size: 16px;
+    line-height: 1.45;
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid #c6b68855;
+  }
+  #ads .readout h3 { font-size: 15px; }
+  #ads .readout p { margin: 0; }
+
+  .gc-sheet .gc-copy p { line-height: 1.25; }
+  .gc-sheet .gc-copy small { font-size: 14px; line-height: 1.4; }
+  .gc-action { min-height: 48px; }
+  .gc-tag { font-size: 14px; }
+  .gc-tag::after { content: ""; position: absolute; inset: -10px 0; }
+  .gc-divider i { width: 40px; }
+  .gc-folio { font-size: clamp(10px,2.9cqi,14px); }
+  #brands .mf-copy p, #brands .mf-tail p { font-size: 16px; line-height: 1.45; }
+  #brands .mf-tools input { flex: 1 0 100%; font-size: 16px; min-width: 0; min-height: 44px; }
+  #brands .mf-matches { font-size: 13px; }
+  #brands .mf-tools .mf-close { min-height: 44px; font-size: 13px; }
+  #brands .mf-toggle { max-width: 100%; min-height: 48px; }
+  #brands .mf-status { font-size: 13px; }
+  .pass-copy p { line-height: 1.25; }
+  #free-audit .pass-copy > span { font-size: 16px; line-height: 1.45; }
+  #free-audit .pass-cta { min-height: 48px; }
+  .steps li p, #about .log-copy p, .faq details p { font-size: 16px; line-height: 1.55; }
+  #process .steps { margin-top: 30px; }
+  #flight-crew .fc-job, #flight-crew .fc-desc { font-size: 15px; line-height: 1.35; }
+  #flight-crew .fc-back strong { font-size: max(17px,5cqi); line-height: 1.18; }
+  #flight-crew .fc-bottom { padding-block: 9px; }
+  #flight-crew .fc-bottom b { font-size: 13px; }
+  #flight-crew .fc-rank, #flight-crew .fc-call { font-size: 11px; }
+  #flight-crew .fc-face { min-height: max(212px,58cqi); }
+  .faq summary { font-size: 17px; min-height: 54px; line-height: 1.32; }
+  #contact .hub-index a, #contact .hub-foot a { display: flex; align-items: center; min-height: 44px; }
+  #contact .hub-index, #contact .hub-main p { font-size: 16px; line-height: 1.5; }
+  #contact .hub-foot a:last-child { justify-content: end; }
+  #contact .hub-foot .hub-logo { display: block; }
+  #contact .hub-foot { font-size: 14px; padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (max-width: 370px) {
+  #ads .dials { padding-inline: 6% 12%; }
+  #ads .dial { font-size: 11px; }
+  #ads .channels button { font-size: 13px; }
+  #ads #flip { font-size: 13px; }
+  .gc-tag.gc-left { left: 28%; }
+  #flight-crew .fc-front { grid-template-columns: 38% 62%; }
+  #flight-crew .fc-job { font-size: 14px; }
+  #contact .hub-index { font-size: 15px; }
+  #contact .hub-logo { font-size: 21px; }
+  #hero .fa-tabs i { width: 15px; }
+  #hero .fa-tabs button[data-air=Meta] i { width: 18px; }
+  #hero .fa-tabs { gap: 4px; }
+}
+
+/* Portfolio, project brief, audit form and policy */
+@media (max-width: 720px) {
+  .portfolio .wrap { width: min(92%, 600px); }
+  .portfolio header .wrap {
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 6px 14px;
+    padding-top: 9px;
+  }
+  .portfolio .work-print-block { width: min(100%,275px); }
+  .portfolio header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid #31231655;
+    gap: 0;
+  }
+  .portfolio header nav a {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    font-size: 18px;
+    letter-spacing: .015em;
+  }
+  .portfolio header nav a + a { border-left: 1px solid #31231655; }
+  .portfolio .hire, .portfolio #visit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .portfolio .line { margin-top: 24px; }
+  .portfolio .title { display: block; padding: 16px 0 20px; }
+  .portfolio .title p { font-size: 17px; line-height: 1.35; text-align: left; margin: 8px 0 0; }
+  .portfolio .tabs button { font-size: 14px; line-height: 1.24; padding: 9px 4px; min-height: 51px; text-wrap: balance; }
+  .portfolio .show { padding: 20px 4% 16px; grid-template-columns: minmax(0,1fr); }
+  .portfolio .copy p { font-size: 16px; line-height: 1.45; }
+  .portfolio .switch { grid-row: 2; margin-top: 18px; }
+  .portfolio .switch button { min-height: 44px; font-size: 14px; padding-inline: 7px; flex: 1; }
+  .portfolio .stage { margin: 16px 0 10px; }
+  .portfolio .stage[data-mode="1"] { aspect-ratio: 1.28; }
+  .portfolio .stage[data-mode="1"] .desktop { width: 100%; left: 0; border-radius: 10px; }
+  .portfolio .stage[data-mode="2"] { aspect-ratio: auto; height: clamp(310px,52svh,490px); }
+  .portfolio .stage[data-mode="2"] .mobile { width: auto; height: 100%; border-radius: 21px; }
+  .portfolio .stage[data-mode="0"] { aspect-ratio: 1.26; }
+  .portfolio .stage[data-mode="0"] .desktop { width: 80%; }
+  .portfolio .stage[data-mode="0"] .mobile { height: 70%; }
+  .portfolio .bar { font-size: 11px; padding: 7px; }
+  .portfolio .walk-note { font-size: 14px; line-height: 1.45; }
+  .portfolio .walk { font-size: 14px; }
+  .portfolio .walk-end a { display: inline-flex; min-height: 44px; align-items: center; }
+  .portfolio .screen .walk-mast { min-height: 42px; }
+  .portfolio .mobile .walk-mast { padding-top: 16px; }
+  .portfolio .grid small { font-size: 12px; }
+  .portfolio .grid strong { font-size: clamp(18px,5vw,25px); margin-top: 11px; }
+  .portfolio .grid { gap: 24px 15px; }
+  .portfolio .tools :is(button,a) { min-height: 44px; display: grid; place-items: center; font-size: 14px; }
+  .portfolio #close { font-size: 28px; }
+  .portfolio .tools { gap: 3px; }
+  .portfolio dialog { padding-inline: 9px; overscroll-behavior: contain; }
+  .portfolio .foot-contact { flex-wrap: wrap; gap: 4px 10px; }
+  .portfolio footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .portfolio footer { gap: 10px; padding-bottom: calc(25px + env(safe-area-inset-bottom)); }
+  .portfolio .foot-contact span { display: none; }
+  .portfolio footer .hire { font-size: 16px; }
+
+  .bar .bar-inner { gap: 10px; }
+  .bar #return, .bar .bar-inner .underline { font-size: 14px; min-height: 44px; display: grid; align-items: center; text-align: right; }
+  .counter { width: min(92%,510px); }
+  .checkin p { font-size: 16px; line-height: 1.45; }
+  .ticket .option { font-size: 16px; gap: 9px; padding: 14px 10px; }
+  .ticket .option small, .ticket .subchoice small { font-size: 14px; line-height: 1.35; }
+  .ticket .option input { width: 22px; height: 22px; }
+  .ticket .platforms label { flex: 1 1 75px; gap: 4px; font-size: 14px; min-height: 46px; }
+  .ticket .stub input, .ticket .message { font-size: 16px; }
+  .ticket .stub > label { font-size: 15px; }
+  .ticket .message summary { min-height: 44px; align-items: center; }
+  .ticket .direct { flex-wrap: wrap; }
+  .ticket :is(.hint,.direct,#copy) { font-size: 14px; }
+  .ticket #copy, .ticket .direct a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ticket #whatsapp { font-size: clamp(14px,4vw,17px); padding-inline: 5px; gap: 6px; white-space: normal; }
+  .airlines .bp-top-controls > * { min-height: 44px; font-size: 12px; }
+  .airlines .bp-field label { font-size: 13px; line-height: 1.35; }
+  .airlines .bp-field :is(input,select) { font-size: 16px; min-height: 48px; }
+  .airlines .bp-tag-option { min-height: 44px; font-size: 14px; }
+  .airlines .bp-desc, .airlines .bp-consent-row { font-size: 16px; line-height: 1.45; }
+  .airlines .bp-microcopy, .airlines .bp-form-error { font-size: 14px; line-height: 1.4; }
+  .airlines .bp-submit-btn { font-size: clamp(20px,6vw,26px); padding: 14px 6px; }
+  .airlines .bp-close-btn { display: inline-flex; align-items: center; }
+  .policy-wrap { overflow-wrap: anywhere; }
+  .policy-wrap p, .policy-wrap li { font-size: 16px; line-height: 1.6; }
+}
+@media (max-width: 375px) {
+  .portfolio footer { flex-direction: column; }
+  .portfolio .tabs button { font-size: 13px; }
+  .portfolio .tools :is(button,a) { font-size: 13px; }
+  .ticket .platforms label { flex-direction: column; }
+  .ticket .ticket-top { flex-wrap: wrap; }
+  .airlines .bp-modal-topbar { flex-wrap: wrap; }
+}
+
+/* Intermediate widths have room for the full navigation on a second line. */
+@media (min-width: 721px) and (max-width: 900px) {
+  #masthead { --m-bar: 116px; }
+  #masthead .masthead-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 66px 48px;
+    padding-inline: 4%;
+    gap: 0;
+  }
+  #masthead .print-block { width: min(38vw, 282px); }
+  #masthead .masthead-actions { grid-column: 2; grid-row: 1; gap: 20px; }
+  #masthead .free-ticket-cta { width: 119px; height: 46px; }
+  #masthead .batt-widget { width: 82px; }
+  #masthead #header-hire { width: 117px; height: 44px; }
+  #masthead #header-hire .hire-label, #masthead #header-hire b, #masthead .ftc-label { font-size: 17px; }
+  #masthead #menu {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+    border-top: 1px solid #19160f66;
+    padding-inline: 12px;
+  }
+  #masthead #menu .nav-link { font-size: 19px; min-height: 46px; }
+  #masthead #menu > .nav-link::before { display: none; }
+  #masthead #menu .nav-brush { inset: 2px -12px; }
+  #masthead .clip-copy small { font-size: 13px; line-height: 1.3; }
+  #masthead .clipping-dropdown { top: 100%; max-height: calc(100dvh - 130px); overflow-y: auto; }
+  #hero .fa-arena .ad-zoom { font-size: 14px; padding: 8px; }
+  #hero .fa-tabs button::before { content: ""; position: absolute; inset: -5px 0; }
+  #hero #pause-cover { font-size: 13px; padding: 8px; }
+  #ads .channels button, #ads #flip { font-size: 14px; min-height: 46px; }
+  #ads .channels button { flex-direction: column; }
+  #ads .readout { font-size: 15px; line-height: 1.4; }
+  #ads .copy p { font-size: 16px; line-height: 1.35; }
+  #ads .switches label { font-size: 14px; }
+  #ground-crew .gc-copy p { font-size: 17px; line-height: 1.23; }
+  #ground-crew .gc-action { font-size: 19px; min-height: 46px; }
+  .airlines .bp-field select { font-size: 16px; }
+}
+@media (max-height: 485px) and (min-width: 601px) and (max-width: 900px) {
+  body #d2c-sound-toggle {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  body #d2c-sound-toggle .d2c-sfx-lbl { display: none; }
+}
+

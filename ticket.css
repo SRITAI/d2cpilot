@@ -37,6 +37,8 @@ input[type=checkbox]{flex:none;margin:0;width:19px;height:19px;accent-color:var(
 .hint{margin:12px 0}
 .direct{border-top:1px dashed var(--rule);padding-top:12px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .direct a{font-weight:850;font-size:17px;white-space:nowrap}
+.direct-mail-wrap{flex-basis:100%;display:flex;justify-content:center;margin-top:-6px}
+.direct a.direct-mail{font-size:15px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .direct button{font-weight:750;text-decoration:underline;min-height:34px}
 .check-foot{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;font:700 12px var(--mono);letter-spacing:.07em;margin:28px 0}
 .barcode{background:repeating-linear-gradient(90deg,#201a12 0 2px,transparent 2px 5px,#201a12 5px 6px,transparent 6px 8px,#201a12 8px 14px,transparent 14px 16px);width:95px;height:26px}

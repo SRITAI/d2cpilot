@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="ad-console.css?v=ac2">
 <link rel="stylesheet" href="ground-crew.css?v=gc3">
 <link rel="stylesheet" href="flight.css">
+<script src="flight-audio.js" defer></script>
 <script src="flight-cover.js?v=studio1" defer></script>
 <script src="brief.js" defer></script><script src="script.js?v=dress1" defer></script>
 <script src="ad-console.js?v=ac1" defer></script>
@@ -36,17 +37,17 @@
 #masthead #menu .nav-link{padding-inline:.23vw;font-size:clamp(13px,1.46vw,22px)}
 #masthead .masthead-actions{gap:.9vw}
 }
-</style></head>
+</style><link rel="stylesheet" href="print-block-logo.css">
+<link rel="stylesheet" href="mobile-ui.css?v=1">
+<script defer src="mobile-ui.js?v=1"></script>
+</head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar masthead" id="masthead">
   <div class="masthead-paper" aria-hidden="true"></div>
   <img class="masthead-corner" src="assets/header2-paper-corner.webp" width="96" height="96" alt="" aria-hidden="true">
   <div class="masthead-inner">
-    <a class="brand masthead-brand times-name" href="#top" aria-label="Times of D2C Pilot — home">
-      <span class="times-line">TIMES OF</span>
-      <span class="times-title">D2C PILOT</span>
-    </a>
+    <a class="brand masthead-brand print-block" href="#top" aria-label="Times of D2C Pilot — home"><span class="print-block-art"><img src="assets/d2cpilot-print-block.png" width="2172" height="724" alt=""></span></a>
     <nav id="menu" aria-label="Main navigation">
       <details class="picker is-active" data-nav-key="ads">
         <summary class="nav-link"><span class="nav-brush" aria-hidden="true"></span><span class="nav-label">Services</span><span class="nav-caret" aria-hidden="true">▾</span></summary>
@@ -532,8 +533,8 @@
               <span class="gc-divider" aria-hidden="true"><i><svg width="26" height="17" viewBox="0 0 26 17" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 2 3 8.5 9 15M17 2l6 6.5-6 6.5"/></svg></i></span>
               <input type="range" min="0" max="100" value="52" id="gc-slider" aria-label="Compare the original and redesigned store and airplane" aria-describedby="gc-paint-note">
             </div>
-            <button class="gc-tag gc-left" type="button" data-gc-side="100" aria-label="Show full before view">Before</button>
-            <button class="gc-tag gc-right" type="button" data-gc-side="0" aria-label="Show full after view">After</button>
+            <button class="gc-tag gc-left" type="button" data-gc-side="100" aria-label="Show full after view">After</button>
+            <button class="gc-tag gc-right" type="button" data-gc-side="0" aria-label="Show full before view">Before</button>
           </div>
         </div>
         <div class="gc-copy">
@@ -784,6 +785,7 @@
     <div class="hub-index">
       <div class="hub-location"><h3>Ground control</h3>
         <a class="hub-phone" href="tel:+919992511325">+91 99925 11325</a>
+        <a class="hub-email" href="mailto:hello@d2cpilot.com">hello@d2cpilot.com</a>
         <address>506, First Floor, Pace City II, Sector 37,<br>Gurugram, Haryana 122004</address>
         <a class="hub-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=506%2C%20First%20Floor%2C%20Pace%20City%20II%2C%20Sector%2037%2C%20Gurugram%2C%20Haryana%20122004%2C%20India" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
       </div>

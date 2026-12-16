@@ -165,20 +165,25 @@
       card.classList.add('is-active');
       if (stage === 'qcom') {
         card.classList.add('is-scanning');
-        later(reduced.matches ? 0 : 440,() => card.classList.add('is-stamped'));
+        window.D2CFlightAudio?.scannerBeep(touch);
+        later(reduced.matches ? 0 : 440,() => {card.classList.add('is-stamped'); window.D2CFlightAudio?.stampThump(touch);});
       } else if (stage === 'aivideo') {
         const tc = card.querySelector('.aivideo-rec-tc');
         tc.textContent = '00:00:01';
         if (!reduced.matches) {
           card.dataset.aiPhase = 'open';
-          later(180,() => card.dataset.aiPhase = 'clap');
-          later(340,() => card.dataset.aiPhase = 'flash');
+          later(180,() => {card.dataset.aiPhase = 'clap'; window.D2CFlightAudio?.clapper(false);});
+          later(340,() => {card.dataset.aiPhase = 'flash'; window.D2CFlightAudio?.shutter(false);});
           later(700,() => card.dataset.aiPhase = 'rec');
           for(let n=2;n<=4;n++) later(700+(n-1)*1000,() => tc.textContent = '00:00:0'+n);
         } else card.dataset.aiPhase = 'rec';
       } else {
+        window.D2CFlightAudio?.toggleSwitch(touch);
         if (reduced.matches) card.dataset.webdevStage = '4';
-        else [0,280,560,950].forEach((ms,n) => later(ms,() => card.dataset.webdevStage = String(n+1)));
+        else {
+          [0,280,560,950].forEach((ms,n) => later(ms,() => card.dataset.webdevStage = String(n+1)));
+          later(560,() => window.D2CFlightAudio?.pop(false));
+        }
       }
       if (touch) later(3700,reset);
     }
@@ -191,7 +196,7 @@
     card.addEventListener('focusout',e => {if(!card.contains(e.relatedTarget)) reset();});
     for (const item of card.querySelectorAll('[data-produce]')) {
       const layer = card.querySelector('[data-produce-img="' + item.dataset.produce + '"]');
-      item.addEventListener('click',() => layer.classList.add('is-popped'));
+      item.addEventListener('click',() => {layer.classList.add('is-popped'); window.D2CFlightAudio?.pop(true);});
       layer.addEventListener('animationend',() => layer.classList.remove('is-popped'));
     }
   }

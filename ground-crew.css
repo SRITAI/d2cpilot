@@ -157,8 +157,8 @@ html:has(#masthead){scroll-padding-top:calc(var(--gc-h) + 24px)}
 #paint-hangar .gc-copy{margin-left:63%;width:32.4%}
 #paint-hangar .gc-art{left:1.1%;right:auto;width:60.2%;aspect-ratio:1.77;--gc-cut:57%}
 #paint-hangar .gc-frame{width:166.113%;right:auto;left:-1.827%;transform:translateY(-55.5%)}
-.gc-original{clip-path:inset(0 calc(100% - var(--gc-edge,35.8%)) 0 0)}
-#paint-hangar .gc-image:not(.gc-original){clip-path:inset(0 0 0 var(--gc-edge,35.8%))}
+.gc-original{clip-path:inset(0 0 0 var(--gc-edge,35.8%))}
+#paint-hangar .gc-image:not(.gc-original){clip-path:inset(0 calc(100% - var(--gc-edge,35.8%)) 0 0)}
 .gc-compare{position:absolute;inset:0;user-select:none;-webkit-user-select:none}
 .gc-track{position:absolute;inset:0 3.3% 0 14.6%;cursor:ew-resize;touch-action:pan-y}
 .gc-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;touch-action:pan-y}

@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="flight-desk.css">
 <script src="boarding-pass-export.js?v=bp2" defer></script>
 <script src="flight-desk.js" defer></script>
+
+<link rel="stylesheet" href="mobile-ui.css?v=1">
 </head>
 <body class="airlines">
 <main class="checkin-page" aria-labelledby="checkin-title">
@@ -61,7 +63,7 @@
             </div>
             <div class="bp-field is-full">
               <label for="bp-location">BOARDING LOCATION *</label>
-              <input type="text" id="bp-location" name="boardingLocation" placeholder="Website URL or Instagram handle" autocomplete="url" maxlength="160" required>
+              <input type="text" id="bp-location" name="boardingLocation" placeholder="Website or @handle" autocomplete="url" maxlength="160" required>
             </div>
             <div class="bp-field">
               <label for="bp-phone">CONTACT NUMBER *</label>
@@ -74,7 +76,7 @@
             <div class="bp-field is-full">
               <label for="bp-spend">MONTHLY AD SPEND (Optional)</label>
               <select id="bp-spend" name="adSpend">
-                <option value="">Select monthly spend range (optional)</option>
+                <option value="">Select a range</option>
                 <option value="Not running ads yet">Not running ads yet</option>
                 <option value="Below ₹50,000">Below ₹50,000</option>
                 <option value="₹50,000 – ₹2 Lakhs">₹50,000 – ₹2 Lakhs</option>
@@ -275,5 +277,13 @@
 
       <div class="bp-telemetry-note" id="bp-telemetry-note" role="status"></div>
     </div>
+    <footer class="checkin-foot">
+      <span>Need help checking in?</span>
+      <a href="mailto:hello@d2cpilot.com">hello@d2cpilot.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="tel:+919992511325">+91 99925 11325</a>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">Privacy Policy</a>
+    </footer>
 </main>
 </body></html>

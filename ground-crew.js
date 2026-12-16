@@ -45,7 +45,7 @@
     const edge=(rail.left+rail.width*pct/100-image.left)/image.width;
     art.style.setProperty('--gc-cut',pct+'%');
     art.style.setProperty('--gc-edge',100*edge+'%');
-    slider.setAttribute('aria-valuetext',pct+'% original, '+(100-pct)+'% redesigned');
+    slider.setAttribute('aria-valuetext',pct+'% redesigned, '+(100-pct)+'% original');
   }
   function drag(e) {
     const rail=track.getBoundingClientRect();
@@ -56,11 +56,23 @@
     e.preventDefault();
     slider.focus({preventScroll:true});
     dragId=e.pointerId;slider.setPointerCapture(dragId);drag(e);
+    window.D2CFlightAudio?.paintSpray(+slider.value,true);
   });
-  slider.addEventListener('pointermove',e=>{if(e.pointerId===dragId)drag(e)});
+  slider.addEventListener('pointermove',e=>{
+    if(e.pointerId===dragId){
+      drag(e);
+      window.D2CFlightAudio?.paintSpray(+slider.value,true);
+    }
+  });
   slider.addEventListener('lostpointercapture',()=>{dragId=null});
-  slider.addEventListener('input',()=>paint(+slider.value));
-  art.querySelectorAll('[data-gc-side]').forEach(b=>b.addEventListener('click',()=>paint(+b.dataset.gcSide)));
+  slider.addEventListener('input',()=>{
+    paint(+slider.value);
+    if(dragId===null) window.D2CFlightAudio?.paintSpray(+slider.value,true);
+  });
+  art.querySelectorAll('[data-gc-side]').forEach(b=>b.addEventListener('click',()=>{
+    paint(+b.dataset.gcSide);
+    window.D2CFlightAudio?.paintSpray(+b.dataset.gcSide,true);
+  }));
   if(window.ResizeObserver) new ResizeObserver(()=>paint(+slider.value)).observe(art);
   else window.addEventListener('resize',()=>paint(+slider.value));
   paint(+slider.value);
@@ -95,6 +107,7 @@ draw(12);
     note.textContent=baseNote;
     meter.setAttribute('aria-valuenow','12');
     draw(12);
+    window.D2CFlightAudio?.stopFuel();
   }
   fill.addEventListener('click',e=>{
     if(!normal(e)) return;
@@ -103,6 +116,7 @@ draw(12);
     active=true;
     fill.setAttribute('aria-disabled','true');
     note.textContent='Filling the tank…';
+    window.D2CFlightAudio?.fuelFill(reduced.matches?260:4100);
     const started=performance.now();
     function pump(t){
       const u=reduced.matches?1:Math.max(0,Math.min(1,(t-started)/4100));
@@ -110,10 +124,11 @@ draw(12);
       draw(amount,t);
       meter.setAttribute('aria-valuenow',String(Math.round(amount)));
       if(u<1){frame=requestAnimationFrame(pump);return}
+      window.D2CFlightAudio?.fuelComplete();
       note.textContent='100% full. Opening Hire Now…';
       redirect=setTimeout(()=>{
         window.location.assign($('#header-hire')?.href || fill.href);
-      },reduced.matches?100:550);
+      },reduced.matches?160:650);
     }
     frame=requestAnimationFrame(pump);
   });
@@ -124,7 +139,7 @@ draw(12);
   const service=$('#engine-service'), start=$('#gc-start'), status=$('#gc-engine-note');
   const jobs=['Editing the opening shot…','Checking the code…','Testing Shopify checkout…','Reviewing ad spend…'];
   let stage='idle',tick=0;
-  function complete(){
+  function complete(playAudio=true){
     clearInterval(tick);
     service.classList.remove('gc-running');
     service.removeAttribute('data-step');
@@ -132,23 +147,26 @@ draw(12);
     start.querySelector('span').textContent='Hire the crew';
     status.textContent='Tune-up complete. Ready to talk?';
     stage='done';
+    if(playAudio) window.D2CFlightAudio?.engineComplete();
   }
   start.addEventListener('click',e=>{
     if(!normal(e)||stage==='done')return;
     e.preventDefault();
     if(stage==='running')return;
-    if(reduced.matches){complete();return}
+    if(reduced.matches){complete(true);return}
     stage='running';
     let step=0;
     start.setAttribute('aria-disabled','true');
     start.querySelector('span').textContent='Servicing';
     service.classList.add('gc-running');
     service.dataset.step='0';status.textContent=jobs[0];
+    window.D2CFlightAudio?.engineStart();
     tick=setInterval(()=>{
       step++;
-      if(step===jobs.length){complete();return}
+      if(step===jobs.length){complete(true);return}
       service.dataset.step=String(step);
       status.textContent=jobs[step];
+      window.D2CFlightAudio?.engineStep(step);
     },1350);
   });
 })();

@@ -31,4 +31,4 @@ When Supabase credentials are omitted in local development (`REQUIRE_SUPABASE=fa
 2. Set in `.env`:
    - `RESEND_API_KEY`
    - `RESEND_FROM=D2C Airlines <boarding@d2cpilot.in>`
-   - `AGENCY_NOTIFICATION_EMAIL=crew@d2cpilot.in`
+   - `AGENCY_NOTIFICATION_EMAIL=hello@d2cpilot.com`

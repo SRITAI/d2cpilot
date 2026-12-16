@@ -11,7 +11,18 @@ function update(){
  flip.textContent=weak?'Fix this mess':'Show bad ad';
  get('.status').textContent=weak?'BUDGET BURN DETECTED':'D2C–01 / DEMO GAUGES';
 }
-root.addEventListener('click',e=>{if(e.target.closest('[data-channel],#flip'))update()});
-slider.addEventListener('input',update);
+root.addEventListener('click',e=>{
+  const ch=e.target.closest('[data-channel]'),fl=e.target.closest('#flip');
+  if(!ch&&!fl)return;
+  update();
+  if(ch)window.D2CFlightAudio?.toggleSwitch();
+  else if(fl)(flip.getAttribute('aria-pressed')==='true'?window.D2CFlightAudio?.alarmBlip:window.D2CFlightAudio?.clearChime)?.();
+});
+let lastKnob=0;
+slider.addEventListener('input',()=>{
+  update();
+  const now=performance.now();
+  if(now-lastKnob>70){lastKnob=now;window.D2CFlightAudio?.toggleSwitch();}
+});
 update();
 })();

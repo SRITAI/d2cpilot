@@ -17,7 +17,11 @@
   }
   root.addEventListener('click', e => {
     const card = e.target.closest('.fc-id');
-    if (card) flip(card, card.getAttribute('aria-expanded') !== 'true');
+    if (card) {
+      const open = card.getAttribute('aria-expanded') !== 'true';
+      flip(card, open);
+      window.D2CFlightAudio?.cardFlip(open);
+    }
   });
   root.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;

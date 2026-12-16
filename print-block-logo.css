@@ -1,0 +1,62 @@
+.print-block-art {
+  /* Fit the inked area while retaining the approved transparent PNG. */
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2144 / 364;
+  overflow: hidden;
+}
+.print-block-art img {
+  position: absolute;
+  display: block;
+  inset: -49.73% auto auto -0.65%;
+  width: 101.31%;
+  max-width: none;
+  height: auto;
+}
+#masthead .print-block,
+.work-print-block {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  flex: none;
+}
+#masthead .print-block {
+  width: clamp(210px, 19.5vw, 355px);
+}
+.work-print-block {
+  width: clamp(185px, 29vw, 330px);
+}
+@media (901px <= width <= 1100px) {
+  #masthead .print-block { width: clamp(166px, 16.5vw, 192px); }
+}
+@media (721px <= width <= 900px) {
+  #masthead .print-block { width: clamp(92px, calc(34vw - 148px), 160px); }
+}
+@media (721px <= width <= 760px) {
+  #masthead .masthead-inner { padding-inline: 10px; gap: 4px; }
+}
+@media (max-width: 720px) {
+  #masthead .print-block { width: clamp(175px, calc(46vw - 62px), 280px); }
+  .work-print-block { width: min(41vw, 240px); }
+}
+@media (max-width: 480px) {
+  html:has(#masthead) { scroll-padding-top: 126px; }
+  #masthead { --m-bar: 114px; }
+  #masthead .masthead-inner {
+    display: grid;
+    grid-template-rows: 52px 46px;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+  }
+  #masthead .print-block { width: min(80vw, 285px); }
+  #masthead .masthead-actions { justify-content: center; }
+  #masthead #menu { max-height: calc(100dvh - 114px); }
+}
+@media (max-width: 400px) {
+  .work-print-block { width: 38vw; }
+}
+@media (max-width: 360px) {
+  .work-print-block { width: 35vw; }
+}

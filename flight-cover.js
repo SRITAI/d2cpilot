@@ -66,6 +66,7 @@ function syncSpireMotion() {
 if (spireBannerBtn) {
   spireBannerBtn.addEventListener("click", () => {
     spireAnim.gustUntil = performance.now() + 1100;
+    window.D2CFlightAudio?.windGust();
   });
 }
 
@@ -74,6 +75,7 @@ if (btnGroundedPlane) {
     btnGroundedPlane.classList.remove("is-locked-shake");
     void btnGroundedPlane.offsetWidth;
     btnGroundedPlane.classList.add("is-locked-shake");
+    window.D2CFlightAudio?.jetFlyby();
     if (hudPlaneTxt) {
       hudPlaneTxt.textContent = "CHOCKS LOCKED · WE FLY BRANDS";
       setTimeout(() => {
@@ -174,6 +176,7 @@ function impact(){
   card.classList.remove('thump');
   void stage.offsetWidth;
   card.classList.add('thump');
+  if (mode === 'manual') window.D2CFlightAudio?.slap();
 }
 function startAgain(){
   Object.assign(chappalAnim,{elapsed:0,last:performance.now()});
@@ -247,7 +250,7 @@ function slap(){
   if(stopped||reduced.matches){
     const fixed=!card.classList.contains('fixed-ad');
     mode='auto';
-    if(fixed){lastBeat=1;chappalAnim.elapsed=900+2210;setChappalFrame(23);offer(true);}
+    if(fixed){lastBeat=1;chappalAnim.elapsed=900+2210;setChappalFrame(23);offer(true);window.D2CFlightAudio?.slap();}
     else startAgain();
     card.classList.remove('thump','struck');
     announce.textContent=fixed?'Updated ad. '+spots[channel][4]:'Original ad.';
@@ -260,7 +263,7 @@ function slap(){
   setChappalFrame(replay?4:12);
   syncChappalMotion();
 }
-for(const t of tabs)t.addEventListener('click',()=>switchChannel(t.dataset.air));
+for(const t of tabs)t.addEventListener('click',()=>{window.D2CFlightAudio?.toggleSwitch();switchChannel(t.dataset.air);});
 stage.addEventListener('click',slap);
 const requested=new URLSearchParams(location.search).get('platform');
 switchChannel(Object.hasOwn(spots,requested)?requested:'Meta');
