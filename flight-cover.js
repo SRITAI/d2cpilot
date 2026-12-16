@@ -171,15 +171,15 @@ function offer(good) {
   stage.setAttribute('aria-label',channel+' sample ad. '+(good?spots[channel][4]:spots[channel][3]));
 }
 
-function impact(){
+function impact(playSfx = false){
   card.classList.add('struck');
   card.classList.remove('thump');
   void stage.offsetWidth;
   card.classList.add('thump');
-  if (mode === 'manual') window.D2CFlightAudio?.slap();
+  if (playSfx) window.D2CFlightAudio?.slap();
 }
 function startAgain(){
-  Object.assign(chappalAnim,{elapsed:0,last:performance.now()});
+  Object.assign(chappalAnim,{elapsed:0,last:performance.now(),lastLoopStep:-1});
   lastBeat=-1;
   card.classList.remove('thump','struck');
   offer(false);
@@ -195,44 +195,61 @@ function switchChannel(next){
   card.querySelector('.fa-fix').href='inquiry.html?service=Performance+Ads&platform='+channel;
   for(const t of tabs) t.setAttribute('aria-pressed',String(t.dataset.air===channel));
   announce.textContent='';
-  mode='auto';startAgain();setChappalFrame(0);syncChappalMotion();
+  mode='auto';startAgain();setChappalFrame(8);syncChappalMotion();
 }
 function holdAd(){
   return stopped || reduced.matches || lens.open || !arenaVisible;
 }
 if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
-  const visible=entry.isIntersecting && entry.intersectionRatio>=.22;
+  const visible=entry.isIntersecting || entry.intersectionRatio>=.02;
   if(visible===arenaVisible)return;
   arenaVisible=visible;
   if(visible)syncChappalMotion();
   else cancelAnimationFrame(chappalAnim.rafId);
-},{threshold:[0,.22]}).observe(stage);
+},{threshold:[0,.02]}).observe(stage);
 const channelOrder=['Meta','Google','Amazon'];
 function nextChannel(){
   return channelOrder[(channelOrder.indexOf(channel)+1)%channelOrder.length];
 }
+// Continuous active chappal animation: initial windup/strike (Bad -> Good), then seamless double-slap loop
+const SLAP_INTRO = [8, 9, 10, 11, 12, 13, 14];
+const SLAP_LOOP = [15, 16, 17, 18, 19, 20, 21, 22, 9, 10, 11, 12, 13, 14];
+const FRAME_MS = 85;
+const INTRO_END_MS = SLAP_INTRO.length * FRAME_MS;
+const CHANNEL_CYCLE_MS = INTRO_END_MS + SLAP_LOOP.length * FRAME_MS * 2;
 function tick(now) {
   chappalAnim.rafId=0;
   if(holdAd())return;
   const a=chappalAnim;
   a.elapsed+=Math.min(100,Math.max(0,now-a.last));a.last=now;
-  const elapsed = Math.max(0,a.elapsed - (mode==='auto'?900:0));
-  const f=lastBeat!==1 && elapsed>=1680 ? 14 : Math.min(23, Math.floor(elapsed/120));
-  setChappalFrame(f);
-  if(f>=14 && lastBeat!==1){
-    lastBeat=1;
-    a.elapsed=(mode==='auto'?900:0)+1680;
-    impact();
-    offer(true);
-    announce.textContent=channel+' demo updated. '+spots[channel][4]+'. '+spots[channel][5]+'.';
-  }
-  if(f>14 && elapsed>=2210){
-    setChappalFrame(23);
-    card.classList.remove('thump','struck');
-  }
-  if(lastBeat===1 && elapsed>=4800){
-    switchChannel(nextChannel());
-    return;
+  const elapsed=a.elapsed;
+  if(lastBeat!==1){
+    const step=Math.min(SLAP_INTRO.length-1,Math.floor(elapsed/FRAME_MS));
+    setChappalFrame(SLAP_INTRO[step]);
+    if(step>=SLAP_INTRO.length-1){
+      lastBeat=1;
+      a.elapsed=INTRO_END_MS;
+      a.lastLoopStep=-1;
+      impact(mode==='manual');
+      offer(true);
+      mode='auto';
+      announce.textContent=channel+' demo updated. '+spots[channel][4]+'. '+spots[channel][5]+'.';
+    }
+  } else {
+    const loopElapsed=Math.max(0,elapsed-INTRO_END_MS);
+    const loopTick=Math.floor(loopElapsed/FRAME_MS);
+    const step=loopTick%SLAP_LOOP.length;
+    setChappalFrame(SLAP_LOOP[step]);
+    if(step!==a.lastLoopStep){
+      a.lastLoopStep=step;
+      if(step===4 || step===SLAP_LOOP.length-1){
+        impact(false);
+      }
+    }
+    if(elapsed>=CHANNEL_CYCLE_MS){
+      switchChannel(nextChannel());
+      return;
+    }
   }
   a.rafId=requestAnimationFrame(tick);
 }
@@ -240,7 +257,7 @@ function syncChappalMotion(){
   cancelAnimationFrame(chappalAnim.rafId);
   if(holdAd()){
     card.classList.remove('struck','thump');
-    setChappalFrame(0);return;
+    setChappalFrame(14);return;
   }
   chappalAnim.last=performance.now();
   chappalAnim.rafId=requestAnimationFrame(tick);
@@ -250,17 +267,17 @@ function slap(){
   if(stopped||reduced.matches){
     const fixed=!card.classList.contains('fixed-ad');
     mode='auto';
-    if(fixed){lastBeat=1;chappalAnim.elapsed=900+2210;setChappalFrame(23);offer(true);window.D2CFlightAudio?.slap();}
+    if(fixed){lastBeat=1;chappalAnim.elapsed=INTRO_END_MS;setChappalFrame(14);offer(true);window.D2CFlightAudio?.slap();}
     else startAgain();
     card.classList.remove('thump','struck');
     announce.textContent=fixed?'Updated ad. '+spots[channel][4]:'Original ad.';
     return;
   }
-  if(mode==='manual' && lastBeat!==1)return;
   const replay=card.classList.contains('fixed-ad');
   mode='manual';startAgain();
-  chappalAnim.elapsed=(replay?4:12)*120;
-  setChappalFrame(replay?4:12);
+  const startStep=replay?0:3;
+  chappalAnim.elapsed=startStep*FRAME_MS;
+  setChappalFrame(SLAP_INTRO[startStep]);
   syncChappalMotion();
 }
 for(const t of tabs)t.addEventListener('click',()=>{window.D2CFlightAudio?.toggleSwitch();switchChannel(t.dataset.air);});
