@@ -39,6 +39,7 @@
 }
 </style><link rel="stylesheet" href="print-block-logo.css">
 <link rel="stylesheet" href="mobile-ui.css?v=1">
+<link rel="stylesheet" href="deck-intro.css">
 <script defer src="mobile-ui.js?v=1"></script>
 </head>
 <body id="top">
@@ -185,13 +186,43 @@
       <button type="button" id="pause-cover" aria-pressed="false" aria-label="Pause hero animations">Ⅱ Pause</button>
     </div>
   </section>
-  <nav id="services" aria-label="Choose a service" class="flightbar"><div class="wrap"><a href="#ads"><small>01</small>Performance Ads<span aria-hidden="true">↘</span></a>
-<a href="#qcom-showcase"><small>02</small>Quick Commerce<span aria-hidden="true">↘</span></a>
-<a href="#aivideo-showcase"><small>03</small>AI Videos<span aria-hidden="true">↘</span></a>
-<a href="#webdev-showcase"><small>04</small>Web & App Development<span aria-hidden="true">↘</span></a></div></nav>
+  <nav id="services" aria-label="Choose a service" class="flightbar"><div class="wrap">
+    <a href="#ads"><span class="fb-top"><small>01</small><strong>Performance Ads</strong><i aria-hidden="true">↘</i></span><span class="fb-sub">Meta • Google • Amazon</span></a>
+    <a href="#qcom-showcase"><span class="fb-top"><small>02</small><strong>Quick Commerce</strong><i aria-hidden="true">↘</i></span><span class="fb-sub">Blinkit • Zepto • Instamart • BigBasket</span></a>
+    <a href="#aivideo-showcase"><span class="fb-top"><small>03</small><strong>AI Videos</strong><i aria-hidden="true">↘</i></span><span class="fb-sub">Product Films • UGC • Reels</span></a>
+    <a href="#webdev-showcase"><span class="fb-top"><small>04</small><strong>Web &amp; App Development</strong><i aria-hidden="true">↘</i></span><span class="fb-sub">Shopify • Websites • Mobile Apps</span></a>
+  </div></nav>
   <section class="deck" id="deck" aria-labelledby="deck-heading">
     <div class="wrap">
-      <div class="deck-head"><div><div class="overline"><i></i> Services 02 – 04</div><h2 id="deck-heading">Pick your <em class="high">flight.</em></h2></div><p>Get found on the shelf, put your product in motion or build a better checkout.</p></div>
+      <div class="deck-head">
+        <div class="deck-intro-left">
+          <div class="overline"><i aria-hidden="true"></i> What we do</div>
+          <h2 id="deck-heading" class="deck-headline"><span class="deck-hl-top">WE FLY</span><span class="deck-hl-accent"><span class="deck-hl-marker" aria-hidden="true"></span><span>D2C BRANDS.</span></span></h2>
+        </div>
+        <div class="deck-flight-stage" aria-hidden="true">
+          <svg class="deck-flight-trail" viewBox="0 0 420 240" preserveAspectRatio="none">
+            <defs>
+              <mask id="deck-trail-mask">
+                <path class="deck-trail-mask-path" d="M 10 212 C 110 218, 175 152, 240 112 C 296 76, 352 44, 412 24" fill="none" stroke="white" stroke-width="14" stroke-linecap="round"/>
+              </mask>
+            </defs>
+            <path class="deck-trail-path" mask="url(#deck-trail-mask)" d="M 10 212 C 110 218, 175 152, 240 112 C 296 76, 352 44, 412 24"/>
+          </svg>
+          <img class="deck-cloud deck-cloud-left" src="assets/deck-cloud-left.webp" width="460" height="203" alt="" loading="lazy" decoding="async" draggable="false">
+          <img class="deck-cloud deck-cloud-right" src="assets/deck-cloud-right.webp" width="460" height="203" alt="" loading="lazy" decoding="async" draggable="false">
+          <div class="deck-jet-wrap">
+            <img class="deck-jet-img" src="assets/deck-vintage-plane.webp" width="1080" height="354" alt="" loading="lazy" decoding="async" draggable="false">
+          </div>
+        </div>
+        <div class="deck-intro-right">
+          <p class="deck-lead-copy">We’re a full-service D2C growth agency helping brands sell more through performance marketing, quick commerce, AI-powered video ads, Shopify stores, websites and mobile apps.</p>
+          <p class="deck-sarcasm">Because your brand needs <span class="deck-customers">customers<svg class="deck-customers-line" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M 2 9 Q 38 3, 72 8 T 118 6"/></svg></span>. Your Instagram already has enough relatives.</p>
+          <a class="deck-work-ticket" href="our-work.html" aria-label="Explore our work portfolio">
+            <span class="deck-ticket-stub" aria-hidden="true"><span class="deck-ticket-barcode"></span></span>
+            <span class="deck-ticket-main"><strong>Explore our work</strong><b class="deck-ticket-arrow" aria-hidden="true">↗</b></span>
+          </a>
+        </div>
+      </div>
 <section class="qcom-services-row" id="qcom-services-row" aria-label="Featured Growth Services">
   <article class="qcom-bag-card svc-interactive-card" id="qcom-showcase" data-service-card="qcom" aria-labelledby="qcom-title">
     <div class="svc-desk-shadow qcom-desk-shadow" aria-hidden="true"></div>
@@ -793,7 +824,7 @@
       <div><h3>D2CPilot</h3><a href="#about">About us</a><a href="#flight-crew">Meet the crew</a><a href="#brands">Our clients</a><a href="#process">How we work</a><a href="#faq">FAQs</a></div>
     </div>
     <div class="hub-foot"><a class="hub-logo" href="#top"><small>Times of</small>D2C Pilot</a>
-    <span>© <span id="year">2026</span> D2CPilot</span><a href="privacy.html">Privacy policy</a><a href="#top">Back to top ↑</a></div>
+    <span>© <span id="year">2026</span> D2CPilot</span><span class="hub-links"><a href="privacy.html">Privacy policy</a><span aria-hidden="true">·</span><a href="admin.html">Crew admin</a></span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 </body></html>

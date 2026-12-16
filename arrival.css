@@ -50,6 +50,7 @@
 #contact address{font-style:normal;color:#ede5d4;margin:8px 0;max-width:42ch;line-height:1.48}
 #contact .hub-map{color:var(--sun);text-decoration:underline;text-underline-offset:4px}
 #contact .hub-foot{border-top:1px dashed #fffaea70;padding:22px 0 36px;font-size:14px;gap:clamp(20px,4vw,65px)}
+#contact .hub-links{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
 #contact .hub-logo{font:900 30px/.98 Georgia,serif;text-transform:uppercase;letter-spacing:-.07em;text-align:center;margin-right:auto;border-bottom:3px double;padding-bottom:4px}
 #contact .hub-logo small{display:block;font:bold 12px Georgia,serif;color:var(--sun);letter-spacing:.04em}
 #contact a:focus-visible{outline:3px solid #429bff;outline-offset:4px}
@@ -85,7 +86,8 @@
  #contact .hub-index{grid-template-columns:1.15fr 1fr;gap:24px 12px;font-size:15px}
  #contact .hub-location{grid-column:1/-1;border-bottom:1px solid #fffaea50;padding-bottom:16px}
  #contact .hub-index a{padding-block:8px}
- #contact .hub-foot{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:18px 6px}
+ #contact .hub-foot{display:grid;grid-template-columns:auto 1fr;font-size:12.5px;gap:18px 8px}
+ #contact .hub-links{gap:7px;white-space:nowrap}
  #contact .hub-foot>*:nth-child(even){text-align:right}
  #contact .hub-logo{font-size:24px}
 }

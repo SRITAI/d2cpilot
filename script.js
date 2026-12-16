@@ -200,4 +200,37 @@
       layer.addEventListener('animationend',() => layer.classList.remove('is-popped'));
     }
   }
+
+  // Services nav + "WE FLY D2C BRANDS." viewport reveal & subtle sound triggers
+  const deckHead = $('#deck .deck-head');
+  if (deckHead) {
+    const showDeck = () => {
+      deckHead.classList.remove('deck-armed');
+      deckHead.classList.add('is-revealed');
+    };
+    if (!reduced.matches && 'IntersectionObserver' in window) {
+      const r = deckHead.getBoundingClientRect();
+      if (r.top < innerHeight * 0.92 && r.bottom > 0) {
+        deckHead.classList.add('deck-armed');
+        requestAnimationFrame(() => requestAnimationFrame(showDeck));
+      } else {
+        deckHead.classList.add('deck-armed');
+        const io = new IntersectionObserver(entries => {
+          if (entries.some(en => en.isIntersecting)) {
+            showDeck();
+            io.disconnect();
+          }
+        }, { threshold: 0.14 });
+        io.observe(deckHead);
+      }
+    } else {
+      showDeck();
+    }
+  }
+  $('#services.flightbar')?.addEventListener('click', e => {
+    if (e.target.closest('a')) window.D2CFlightAudio?.toggleSwitch(true);
+  });
+  $('.deck-work-ticket')?.addEventListener('click', () => {
+    window.D2CFlightAudio?.cardFlip(true);
+  });
 })();

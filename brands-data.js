@@ -136,7 +136,7 @@ window.D2CPilotBrands = [
     "order": 15
   },
   {
-    "id": "anant-imaging-pvt-ltd-",
+    "id": "anant-imaging-pvt-ltd",
     "name": "Anant Imaging Pvt. Ltd.",
     "logo": "assets/brands/anant-imaging-pvt-ltd-.webp",
     "width": 178,

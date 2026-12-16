@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Control Tower · D2CPilot Admin</title>
+  <link rel="icon" href="assets/plane.svg">
+  <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="print-block-logo.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="adm-bar">
+    <div class="adm-wrap adm-bar-inner">
+      <div class="adm-brand">
+        <a class="print-block" href="index.html" aria-label="Times of D2C Pilot — Live Site">
+          <span class="print-block-art"><img src="assets/d2cpilot-print-block.png" width="2172" height="724" alt="Times of D2C Pilot"></span>
+        </a>
+        <span class="adm-tag">Control Tower · Admin</span>
+      </div>
+      <div class="adm-bar-actions">
+        <span class="adm-pill" id="adm-db-pill" hidden>DB: —</span>
+        <a class="adm-btn sm" href="index.html" target="_blank" rel="noopener noreferrer">View Site ↗</a>
+        <button type="button" class="adm-btn sm" id="adm-refresh-btn" hidden>Refresh ↻</button>
+        <button type="button" class="adm-btn sm danger" id="adm-logout-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="adm-wrap">
+    <!-- Authentication Gate -->
+    <section class="adm-login-shell" id="adm-login-gate" hidden aria-labelledby="adm-login-title">
+      <div class="adm-login-card">
+        <div class="adm-login-head">
+          <span>D2C Airlines · Flight Desk</span>
+          <span>Restricted Deck</span>
+        </div>
+        <form class="adm-login-body" id="adm-login-form">
+          <h1 id="adm-login-title">Crew <em>Control Tower</em></h1>
+          <p id="adm-login-desc">Sign in to manage boarding pass tickets, brand manifest logos, FAQs, services copy, portfolio items, and agency contact settings.</p>
+          <div class="adm-error" id="adm-login-error" role="alert" hidden></div>
+          <label class="adm-field" id="adm-pw-wrap">
+            Admin Passcode
+            <input type="password" id="adm-password-input" autocomplete="current-password" placeholder="Enter ADMIN_PASSWORD">
+          </label>
+          <button type="submit" class="adm-btn primary" id="adm-login-submit">Clear for Takeoff ✈</button>
+          <button type="button" class="adm-btn dark" id="adm-local-dev-btn" hidden>Open Local Control Tower (127.0.0.1) ✈</button>
+          <small class="adm-muted" id="adm-login-hint"></small>
+        </form>
+      </div>
+    </section>
+
+    <!-- Authenticated Control Tower -->
+    <section class="adm-main" id="adm-dashboard" hidden>
+      <div class="adm-kpis" aria-label="Control Tower metrics">
+        <div class="adm-kpi"><small>Issued Tickets</small><strong id="kpi-total">0</strong><span id="kpi-total-sub">All boarding passes</span></div>
+        <div class="adm-kpi"><small>Action Needed</small><strong id="kpi-pending">0</strong><span>Confirmed / Reviewing</span></div>
+        <div class="adm-kpi"><small>Brands On Board</small><strong id="kpi-brands">—</strong><span id="kpi-brands-sub">Featured / Total</span></div>
+        <div class="adm-kpi"><small>Site Sections</small><strong id="kpi-content">—</strong><span id="kpi-content-sub">FAQs • Sites • Films</span></div>
+      </div>
+
+      <div class="adm-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" aria-selected="true" data-tab="tickets" id="tab-tickets">Tickets &amp; Leads</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="brands" id="tab-brands">Brand Roster</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="services" id="tab-services">Services &amp; Intro</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="portfolio" id="tab-portfolio">Portfolio (Our Work)</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="faqs" id="tab-faqs">FAQs &amp; Contact</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="system" id="tab-system">System &amp; Backups</button>
+      </div>
+
+      <!-- TAB 1: TICKETS & LEADS -->
+      <section class="adm-card" id="panel-tickets" role="tabpanel" aria-labelledby="tab-tickets">
+        <div class="adm-card-head">
+          <h2>Boarding Pass Tickets</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="adm-btn sm primary" id="btn-new-ticket">+ Issue Ticket</button>
+            <button type="button" class="adm-btn sm" id="btn-export-csv">Export CSV ↓</button>
+          </div>
+        </div>
+        <div class="adm-toolbar">
+          <input type="search" id="ticket-search" placeholder="Search booking ID, brand, passenger, email, phone…" aria-label="Search tickets">
+          <select id="ticket-status-filter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="reviewing">Reviewing</option>
+            <option value="audit_sent">Audit Sent</option>
+            <option value="converted">Converted</option>
+            <option value="archived">Archived</option>
+          </select>
+          <select id="ticket-spend-filter" aria-label="Filter by monthly spend">
+            <option value="all">All Ad Spends</option>
+            <option value="Below ₹50,000">Below ₹50,000</option>
+            <option value="₹50,000 – ₹2 Lakhs">₹50,000 – ₹2 Lakhs</option>
+            <option value="₹2 – ₹5 Lakhs">₹2 – ₹5 Lakhs</option>
+            <option value="₹5 – ₹10 Lakhs">₹5 – ₹10 Lakhs</option>
+            <option value="₹10 Lakhs+">₹10 Lakhs+</option>
+            <option value="Not running ads yet">Not running ads yet</option>
+            <option value="Not specified">Not specified</option>
+          </select>
+        </div>
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Passenger &amp; Brand</th>
+                <th>Contact</th>
+                <th>Spend &amp; Turbulence</th>
+                <th>Status</th>
+                <th>Issued</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: BRAND ROSTER -->
+      <section class="adm-card" id="panel-brands" role="tabpanel" aria-labelledby="tab-brands" hidden>
+        <div class="adm-card-head">
+          <h2>Passenger Manifest · Brand Roster</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="adm-btn sm" id="btn-add-brand">+ Add Brand</button>
+            <button type="button" class="adm-btn sm primary" id="btn-save-brands">Save Brands Manifest</button>
+          </div>
+        </div>
+        <div class="adm-toolbar">
+          <input type="search" id="brand-search" placeholder="Filter brands by name or ID…" aria-label="Filter brands">
+          <label class="adm-toggle"><input type="checkbox" id="brand-featured-only"> Featured Only (Top Grid)</label>
+        </div>
+        <div id="brands-list"></div>
+      </section>
+
+      <!-- TAB 3: SERVICES & INTRO -->
+      <section class="adm-card" id="panel-services" role="tabpanel" aria-labelledby="tab-services" hidden>
+        <div class="adm-card-head">
+          <h2>Services Bar &amp; “We Fly D2C Brands.” Intro</h2>
+          <button type="button" class="adm-btn sm primary" id="btn-save-services">Save Services &amp; Intro</button>
+        </div>
+        <div class="adm-grid-2" id="services-nav-grid" style="margin-bottom:20px"></div>
+        <div class="adm-row-card">
+          <label class="adm-field">Agency Description Copy
+            <textarea id="intro-lead-copy"></textarea>
+          </label>
+          <label class="adm-field">Bold Sarcastic Kicker (Keep “customers” for hand-drawn underline)
+            <input type="text" id="intro-sarcasm-copy">
+          </label>
+        </div>
+      </section>
+
+      <!-- TAB 4: PORTFOLIO (OUR WORK) -->
+      <section class="adm-card" id="panel-portfolio" role="tabpanel" aria-labelledby="tab-portfolio" hidden>
+        <div class="adm-card-head">
+          <h2>Our Work · Storefronts &amp; Film Reel</h2>
+          <button type="button" class="adm-btn sm primary" id="btn-save-portfolio">Save Our Work Page</button>
+        </div>
+        <h3 style="margin:0 0 10px;font:800 13px/1 var(--mono);text-transform:uppercase;color:var(--red)">Featured Storefronts (3)</h3>
+        <div class="adm-grid-2" id="portfolio-sites-grid" style="margin-bottom:22px"></div>
+        <h3 style="margin:0 0 10px;font:800 13px/1 var(--mono);text-transform:uppercase;color:var(--red)">In-Flight Film Reel (8 Videos)</h3>
+        <div class="adm-grid-2" id="portfolio-films-grid"></div>
+      </section>
+
+      <!-- TAB 5: FAQs & CONTACT -->
+      <section class="adm-card" id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
+        <div class="adm-card-head">
+          <h2>Agency Contact Info (Synced Site-Wide)</h2>
+          <button type="button" class="adm-btn sm primary" id="btn-save-contact">Save Global Contact Info</button>
+        </div>
+        <div class="adm-row-card" style="margin-bottom:24px">
+          <div class="adm-grid-2">
+            <label class="adm-field">WhatsApp &amp; Phone Display <input type="tel" id="cfg-phone"></label>
+            <label class="adm-field">Contact Email <input type="email" id="cfg-email"></label>
+            <label class="adm-field">Boarding Gate Label <input type="text" id="cfg-gate"></label>
+          </div>
+          <label class="adm-field">Office Address (Updates Footer &amp; Google Maps Link)
+            <textarea id="cfg-address" style="min-height:68px"></textarea>
+          </label>
+        </div>
+
+        <div class="adm-card-head">
+          <h2>Quick FAQs (#faq)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="adm-btn sm" id="btn-add-faq">+ Add FAQ</button>
+            <button type="button" class="adm-btn sm primary" id="btn-save-faqs">Save FAQs</button>
+          </div>
+        </div>
+        <div id="faqs-list" style="display:grid;gap:12px"></div>
+      </section>
+
+      <!-- TAB 6: SYSTEM & BACKUPS -->
+      <section class="adm-card" id="panel-system" role="tabpanel" aria-labelledby="tab-system" hidden>
+        <div class="adm-card-head">
+          <h2>System Diagnostics &amp; Backups</h2>
+          <button type="button" class="adm-btn sm primary" id="btn-download-backup">Download JSON Backup ↓</button>
+        </div>
+        <div class="adm-health-list" id="health-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Ticket Details Drawer -->
+  <div class="adm-drawer-backdrop" id="ticket-drawer-backdrop" hidden>
+    <aside class="adm-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="adm-drawer-head">
+        <div>
+          <div class="adm-mono" id="drawer-booking-id">D2C-0000</div>
+          <h2 id="drawer-title" style="margin:4px 0 0;font:400 34px/1.02 var(--display);text-transform:uppercase">Brand Name</h2>
+        </div>
+        <button type="button" class="adm-btn sm" id="drawer-close" aria-label="Close ticket drawer">✕ Close</button>
+      </div>
+
+      <div class="adm-detail-grid" id="drawer-details"></div>
+
+      <div>
+        <span class="adm-mono" style="color:var(--muted);font-size:11px">TURBULENCE LOGGED</span>
+        <div class="adm-tag-chips" id="drawer-turbulence"></div>
+      </div>
+
+      <label class="adm-field">
+        Audit Status
+        <select id="drawer-status">
+          <option value="confirmed">Confirmed (New Check-In)</option>
+          <option value="reviewing">Reviewing Brand</option>
+          <option value="audit_sent">Audit Sent</option>
+          <option value="converted">Converted Client</option>
+          <option value="archived">Archived</option>
+        </select>
+      </label>
+
+      <label class="adm-field">
+        Internal Crew Notes
+        <textarea id="drawer-notes" placeholder="Add ad audit observations, follow-up notes, or call summary…"></textarea>
+      </label>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="adm-btn primary" id="drawer-save">Save Status &amp; Notes</button>
+        <a class="adm-btn dark" id="drawer-wa" target="_blank" rel="noopener noreferrer">WhatsApp Passenger ↗</a>
+        <a class="adm-btn" id="drawer-mail">Email ↗</a>
+        <button type="button" class="adm-btn danger sm" id="drawer-delete" style="margin-left:auto">Delete</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Issue Manual Ticket Dialog -->
+  <dialog class="adm-modal" id="modal-new-ticket" aria-labelledby="modal-ticket-title">
+    <form id="form-new-ticket" style="display:grid;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 id="modal-ticket-title" style="margin:0;font:400 28px/1 var(--display);text-transform:uppercase">Issue Boarding Pass</h2>
+        <button type="button" class="adm-btn sm" id="modal-ticket-cancel">✕</button>
+      </div>
+      <div class="adm-grid-2">
+        <label class="adm-field">Passenger Name * <input type="text" id="nt-name" required></label>
+        <label class="adm-field">Brand Name * <input type="text" id="nt-brand" required></label>
+        <label class="adm-field">Website / @Handle * <input type="text" id="nt-loc" required></label>
+        <label class="adm-field">WhatsApp Number * <input type="tel" id="nt-phone" required></label>
+        <label class="adm-field">Email * <input type="email" id="nt-email" required></label>
+        <label class="adm-field">Monthly Ad Spend
+          <select id="nt-spend">
+            <option value="Not specified">Not specified</option>
+            <option value="Not running ads yet">Not running ads yet</option>
+            <option value="Below ₹50,000">Below ₹50,000</option>
+            <option value="₹50,000 – ₹2 Lakhs">₹50,000 – ₹2 Lakhs</option>
+            <option value="₹2 – ₹5 Lakhs">₹2 – ₹5 Lakhs</option>
+            <option value="₹5 – ₹10 Lakhs">₹5 – ₹10 Lakhs</option>
+            <option value="₹10 Lakhs+">₹10 Lakhs+</option>
+          </select>
+        </label>
+      </div>
+      <label class="adm-field">Initial Crew Notes <textarea id="nt-notes" style="min-height:60px"></textarea></label>
+      <div class="adm-error" id="nt-error" hidden></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button type="submit" class="adm-btn primary">Create Ticket ✈</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="adm-toast" id="adm-toast" role="status" hidden>Saved.</div>
+</body>
+</html>

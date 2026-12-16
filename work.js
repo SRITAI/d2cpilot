@@ -1,9 +1,5 @@
 const $=s=>document.querySelector(s),dir='assets/work/';
-const sites=[
-['Har Ghar Khushi','Furniture','hargharkhushi.com','From statement sofas to small-space storage, browse furniture room by room.'],
-['Tomber Amoureux','Fashion','tomberamoureux.in','A closer look at the silhouettes, textures and details of the dress collection.'],
-['Healthy Lane','Wellness','healthylane.in','Explore a daily wellness range by product, ingredient and routine.']
-];
+const sites=[["Har Ghar Khushi","Furniture","hargharkhushi.com","From statement sofas to small-space storage, browse furniture room by room."],["Tomber Amoureux","Fashion","tomberamoureux.in","A closer look at the silhouettes, textures and details of the dress collection."],["Healthy Lane","Wellness","healthylane.in","Explore a daily wellness range by product, ingredient and routine."]];
 const img=(src,cl='')=>'<img class="'+cl+'" alt="" src="'+dir+src+'">';
 function site(i){
  const [name,cat,url,desc]=sites[i];
@@ -26,7 +22,7 @@ function site(i){
 }
 function group(s,fn){const list=[...document.querySelectorAll(s+' button')];list.forEach((btn,i)=>btn.onclick=()=>{list.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));fn(i)})}
 group('.tabs',site);group('.switch',i=>$('.stage').dataset.mode=i);site(0);
-const films=[[0,'Ballet Laced','Tomber Amoureux'],[1,'Better Cars','Automotive'],[3,'Healthy Lane','Wellness'],[5,'Midnight Elegance','Tomber Amoureux'],[2,'Office Edition','Fashion'],[4,'MDS Textiles','Textiles'],[6,'Cities in an Outfit','Tomber Amoureux'],[7,'V-Tight Serum','healthySHE']];
+const films=[[0,"Ballet Laced","Tomber Amoureux"],[1,"Better Cars","Automotive"],[3,"Healthy Lane","Wellness"],[5,"Midnight Elegance","Tomber Amoureux"],[2,"Office Edition","Fashion"],[4,"MDS Textiles","Textiles"],[6,"Cities in an Outfit","Tomber Amoureux"],[7,"V-Tight Serum","healthySHE"]];
 const lengths=[16,46,14,52,7,27,10,23],modal=$('dialog'),player=$('video');let active=0;
 films.forEach(([id,title,client],i)=>{
  const b=document.createElement('button');

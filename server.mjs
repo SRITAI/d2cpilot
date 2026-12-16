@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLocalEnv, handleBoardingPassSubmission } from './lib/lead-handler.mjs';
+import { handleAdminRequest } from './lib/admin-handler.mjs';
 
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 loadLocalEnv(ROOT_DIR);
@@ -72,6 +73,35 @@ const server = http.createServer(async (req, res) => {
       const status = err.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400;
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: false, confirmed: false, error: err.message }));
+    }
+    return;
+  }
+
+  if (reqPath === '/api/admin') {
+    if (!['GET', 'POST', 'PATCH', 'DELETE'].includes(req.method || '')) {
+      res.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: 'Method Not Allowed.' }));
+      return;
+    }
+    try {
+      const body = req.method === 'GET' ? {} : await readJsonBody(req, 256 * 1024);
+      const clientIp = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+      const result = await handleAdminRequest(req, body, {
+        clientIp,
+        allowLocalSqlite: true,
+        allowFileEdits: true,
+        allowLocalDev: true
+      });
+      res.writeHead(result.status, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        ...(result.headers || {})
+      });
+      res.end(JSON.stringify(result.payload));
+    } catch (err) {
+      const status = err.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400;
+      res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: err.message }));
     }
     return;
   }
