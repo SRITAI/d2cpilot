@@ -41,9 +41,13 @@
           <h1 id="adm-login-title">Crew <em>Control Tower</em></h1>
           <p id="adm-login-desc">Sign in to manage boarding pass tickets, brand manifest logos, FAQs, services copy, portfolio items, and agency contact settings.</p>
           <div class="adm-error" id="adm-login-error" role="alert" hidden></div>
+          <label class="adm-field" id="adm-user-wrap" hidden>
+            Crew Username
+            <input type="text" id="adm-username-input" autocomplete="username" placeholder="Enter crew username">
+          </label>
           <label class="adm-field" id="adm-pw-wrap">
             Admin Passcode
-            <input type="password" id="adm-password-input" autocomplete="current-password" placeholder="Enter ADMIN_PASSWORD">
+            <input type="password" id="adm-password-input" autocomplete="current-password" placeholder="Enter admin passcode">
           </label>
           <button type="submit" class="adm-btn primary" id="adm-login-submit">Clear for Takeoff ✈</button>
           <button type="button" class="adm-btn dark" id="adm-local-dev-btn" hidden>Open Local Control Tower (127.0.0.1) ✈</button>

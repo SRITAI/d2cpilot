@@ -63,16 +63,23 @@
       $('#adm-logout-btn').hidden = true;
 
       if (info.mode === 'local_dev') {
+        $('#adm-user-wrap').hidden = true;
         $('#adm-pw-wrap').hidden = true;
         $('#adm-login-submit').hidden = true;
         $('#adm-local-dev-btn').hidden = false;
-        $('#adm-login-hint').textContent = 'Running on 127.0.0.1 local dev mode. Set ADMIN_PASSWORD in .env.local to require a passcode.';
+        $('#adm-login-hint').textContent = 'Running on 127.0.0.1 local dev mode. Set ADMIN_PASSWORD in .env to require credentials.';
       } else if (info.mode === 'password') {
+        $('#adm-user-wrap').hidden = !info.requiresUsername;
+        $('#adm-username-input').required = Boolean(info.requiresUsername);
         $('#adm-pw-wrap').hidden = false;
         $('#adm-login-submit').hidden = false;
+        $('#adm-login-submit').disabled = false;
         $('#adm-local-dev-btn').hidden = true;
-        $('#adm-login-hint').textContent = 'Protected by ADMIN_PASSWORD server environment variable.';
+        $('#adm-login-hint').textContent = info.requiresUsername
+          ? 'Sign in with your crew username and admin passcode.'
+          : 'Protected by ADMIN_PASSWORD server environment variable.';
       } else {
+        $('#adm-user-wrap').hidden = true;
         $('#adm-pw-wrap').hidden = false;
         $('#adm-login-submit').disabled = true;
         $('#adm-local-dev-btn').hidden = true;
@@ -90,7 +97,14 @@
     e.preventDefault();
     $('#adm-login-error').hidden = true;
     try {
-      await api('login', { method: 'POST', body: { password: $('#adm-password-input').value } });
+      await api('login', {
+        method: 'POST',
+        body: {
+          username: $('#adm-username-input') ? $('#adm-username-input').value : '',
+          password: $('#adm-password-input').value
+        }
+      });
+      if ($('#adm-username-input')) $('#adm-username-input').value = '';
       $('#adm-password-input').value = '';
       await checkSession();
     } catch (err) {
