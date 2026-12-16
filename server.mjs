@@ -109,6 +109,31 @@ const server = http.createServer(async (req, res) => {
   }
 
   const ext = path.extname(target).toLowerCase();
+  if (ext === '.mp4') {
+    const size = fs.statSync(target).size;
+    const range = req.headers.range;
+    const headers = {'Content-Type':'video/mp4','Accept-Ranges':'bytes'};
+    let start=0, end=size-1;
+    if(range){
+      const match=/^bytes=([0-9]*)-([0-9]*)$/.exec(range);
+      if(match){
+        start=match[1] ? Number(match[1]) : Math.max(0,size-Number(match[2]));
+        if(match[1] && match[2]) end=Math.min(end,Number(match[2]));
+      }
+      if(!match || start>end || start>=size){
+        res.writeHead(416,{'Content-Range':'bytes */'+size});
+        return res.end();
+      }
+      headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+    }
+    headers['Content-Length']=end-start+1;
+    res.writeHead(range?206:200,headers);
+    if(req.method==='HEAD') return res.end();
+    const media=fs.createReadStream(target,{start,end});
+    media.on('error',()=>res.destroy());
+    res.once('close',()=>media.destroy());
+    return media.pipe(res);
+  }
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
   if (req.method === 'HEAD') {
     res.end();

@@ -100,43 +100,54 @@
   const campaigns = {
     Meta:{
       desc:'We test the opening shot, offer and audience across Instagram and Facebook to find what drives purchases.',
-      format:'Instagram  /  Reel',pitch:'Mazboot jod.\nStops the scroll.',offer:'Fevicol · Bonds harder than cheap ROAS',note:'Show the\nproduct first!'
+
     },
     Google:{
       desc:'We match Search and Shopping ads to the words buyers use. Then we check which searches lead to orders.',
-      format:'Google  /  Search',pitch:'Fevicol Mazboot Jod – Ultra Hold Foil Pack',offer:'Zero breakage. Engineered for heavy brand commitment.',note:'Match the\nsearch!'
+
     },
     Amazon:{
       desc:'We target relevant searches and competing product pages, then check ad spending against orders for each product.',
-      format:'Amazon  /  Sponsored',pitch:'Fevicol Protection | 1 × Heavy-Duty Pack',offer:'Add to cart',note:'Make the\npack clear!'
+
     }
   };
-  const studio = $('.studio'), flip = $('#flip');
-  const channels = [...document.querySelectorAll('[data-channel]')];
+  const studio=$('.studio'),flip=$('#flip'),display=studio.querySelector('.mock');
+  const channels=[...document.querySelectorAll('[data-channel]')];
+  const image='<img decoding="async" width="1000" height="1500" src="assets/dress/lilac.png" alt="">';
+  const price='₹2,750';
+  function visual(kind){return '<div class="look '+kind+'">'+image+'</div>'}
+  const badge='<i class="atelier"><img width="164" height="164" decoding="async" src="assets/dress/ta-mark.webp" alt=""></i>';
+  const layouts={
+    Meta:bad=>'<div class="insta">'+badge+'<div><b>tomberamoureuxin</b><small>Sponsored</small></div><b>•••</b></div>'+
+      (bad?'<div class="noise">SALE!!!'+visual('tiny')+'<span>HURRY!!!</span></div>':
+      '<div class="editorial">'+image+'<div>THE<br><em>Lavender</em><br>EDIT</div></div>')+
+      '<div class="shopstrip">'+(bad?'Learn more':'Shop now')+'<b>›</b></div>'+
+      '<div class="social">♡　○　➤ <span>⚐</span></div><div class="caption"><b>tomberamoureuxin</b> '+(bad?'DM for price!!!':'Celestial Lavender Lace Mini · '+price)+'</div>',
+    Google:bad=>'<div class="wordmark"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div><div class="query">⚲　lavender lace mini dress</div><div class="categories">All　 Images　 Shopping</div><div class="searchcopy"><b>Sponsored results</b><div class="insta">'+badge+'<div>Tomber Amoureux<small>tomberamoureux.in</small></div><b>⋮</b></div>'+
+      visual('thumb')+'<div class="result">'+(bad?'Buy Dresses Online':'Celestial Lavender Lace Dream Mini Dress – '+price)+'</div><p>'+(bad?'Best deals. Click now!':'Floral lace, slim straps and a scalloped hem. Sizes XS–L.')+'</p><div class="siteline">'+(bad?'More info':'Shop your size')+'　›</div><div class="siteline">'+(bad?'Home':'Delivery & returns')+'　›</div></div>',
+    Amazon:bad=>'<div class="market"><div class="query">⚲　lavender lace mini dress</div>⌖　Deliver to Gurugram</div><div class="results">Results <small>Filters ⌄</small></div>'+visual('product')+'<div class="listing"><small>Sponsored ⓘ</small><b>TOMBER AMOUREUX</b>'+(bad?'NEW STYLE PARTY ITEM 004':'Celestial Lavender Lace Dream Mini Dress')+'<strong>'+price+'</strong><div class="basket">Add to cart</div></div>'
+  };
   let platform;
-  function comparison(weak) {
-    $('.good').hidden = weak;
-    $('.weak').hidden = !weak;
-    flip.setAttribute('aria-pressed',String(weak));
-    flip.textContent = weak ? 'See the improved ad ↻' : 'See the weak ad ↻';
-    $('#sample-label').textContent = weak ? 'Generic ad' : 'Sample ad';
-    $('#note').textContent = weak ? 'Where’s the\nproduct?' : campaigns[platform].note;
-    $('.mock').setAttribute('aria-label',weak ? 'Generic sale ad without a product' : platform + ' sample ad. ' + campaigns[platform].pitch + '. ' + campaigns[platform].offer);
+  function comparison(bad){
+    flip.setAttribute('aria-pressed',String(bad));
+    flip.textContent=bad?'Fix this mess':'Show bad ad';
+    display.classList.toggle('bad-look',bad);
+    display.innerHTML='<div class="fashion"><div class="signal">9:41<i></i>▴ ▰</div>'+layouts[platform](bad)+'<div class="illustrative">DEMO · '+(bad?'BAD AD':'IMPROVED AD')+'</div></div>';
+    display.setAttribute('aria-label',platform+' demo. '+(bad?({Meta:'Cluttered sale text and tiny picture',Google:'Generic search copy and cropped thumbnail',Amazon:'Poorly lit photo and vague title'})[platform]:'Tomber Amoureux Celestial Lavender Lace Dream Mini Dress, '+price));
+    $('#channel-desc').textContent=bad?({Meta:'The sale is huge. The dress is practically invisible.',Google:'They searched for lavender lace. We gave them every dress on earth.',Amazon:'A mystery photo and a product code. Who needs customers?'})[platform]:campaigns[platform].desc;
   }
-  function select(p) {
-    platform = p;
-    const ad = campaigns[p];
-    channels.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.channel === p)));
-    studio.dataset.platform = p;
-    $('#channel-title').textContent = p + ' Ads';
-    $('#channel-desc').textContent = ad.desc;
-    for (const key of ['format','pitch','offer']) $('#' + key).textContent = ad[key];
-    $('#run-ads').href = Brief.link(p);
+  function select(p){
+    platform=p;
+    studio.dataset.platform=p;
+    channels.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.channel===p)));
+    $('#channel-title').textContent=p+' Ads';
+    $('#run-ads').href=Brief.link(p);
     comparison(false);
   }
-  for (const button of channels) button.addEventListener('click',() => select(button.dataset.channel));
-  select(Brief.channel(new URLSearchParams(location.search).get('platform')) || 'Meta');
-  flip.addEventListener('click',() => comparison($('.weak').hidden));
+  for(const b of channels)b.addEventListener('click',()=>select(b.dataset.channel));
+  select(Brief.channel(new URLSearchParams(location.search).get('platform'))||'Meta');
+  flip.addEventListener('click',()=>comparison(flip.getAttribute('aria-pressed')!=='true'));
+
   // Use a short, cancellable sequence only while a card is being explored.
   for (const card of document.querySelectorAll('.svc-interactive-card')) {
     const timers = [];

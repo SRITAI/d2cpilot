@@ -4,7 +4,7 @@ const cover = document.querySelector('#hero');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const toggle = document.querySelector('#pause-cover');
 let stopped = false, inView = true;
-function paused() {return stopped || !inView || document.hidden || reduced.matches;}
+function paused() {return lens.open || stopped || !inView || document.hidden || reduced.matches;}
 // 7. Hero Aviation Deck & 3D Spire Banner Wind Animation
 // =========================================================
 const btnGroundedPlane = document.querySelector("#btn-grounded-plane");
@@ -91,12 +91,13 @@ const hit=card.querySelector('#btn-whack-reel');
 const stage=card.querySelector('.fa-arena');
 const announce=card.querySelector('#fa-status');
 const spots={
-  Meta:['Zuck got paid.','Did you?','We run ads that make money for your business. Mark already has enough.','Mega sale','All-day comfort','Shop now'],
-  Google:['Paid for clicks.','Got sales?','We match searches to products. “Free shoes” is a costly keyword.','Best shoes','Blue runners','Shop sizes'],
-  Amazon:['Top of search.','Empty cart?','We fix listings and bids. A bestseller badge would look better than a bill.','Buy now','Lightweight mesh','Add to cart']
+  Meta:['Zuck got paid.','Did you?','We run ads that make money for your business. Mark already has enough.','Generic sale post','Outrun the alarm. Mesh runners for your morning 5K, ₹2,499','Shop now'],
+  Google:['Paid for clicks.','Got sales?','We match searches to products. “Free shoes” is a costly keyword.','Generic shoes ad','Blue running shoes, ₹2,499. UK sizes 6 to 11','Shop by size'],
+  Amazon:['Top of search.','Empty cart?','We fix listings and bids. A bestseller badge would look better than a bill.','Vague product title','Cobalt blue mesh running shoes, ₹2,499','Add to cart']
 };
 const tabs=Array.from(card.querySelectorAll('[data-air]'));
 const chappalAnim={rafId:0,last:0,elapsed:0,frame:-1};
+let arenaVisible = !('IntersectionObserver' in window);
 let mode='auto', channel='Meta', lastBeat=-1;
 function setChappalFrame(f) {
   if(chappalAnim.frame===f) return;
@@ -104,13 +105,70 @@ function setChappalFrame(f) {
   actor.style.setProperty('--chappal-bg-x', (f%6)*20+'%');
   actor.style.setProperty('--chappal-bg-y', Math.floor(f/6)*100/3+'%');
 }
+const shoeArt = 'assets/ad-studio/';
+const lens = document.createElement('dialog');
+lens.id='ad-lens';
+lens.setAttribute('aria-labelledby','lens-name');
+lens.innerHTML='<div class="lens-top"><b id="lens-name"></b><button type="button" aria-label="Close ad preview">×</button></div><div class="lens-view"></div><div class="lens-tabs"><button type="button">Before</button><button type="button">After</button></div><small>Sample ad • Fictional product and prices</small>';
+document.body.append(lens);
+const zoom = stage.querySelector('.ad-zoom');
+const glass = card.querySelector('.fa-screen');
+const statusBar='<div class="ad-bar"><b>9:41</b><i></i><span>▴ ▰</span></div>';
+const mag='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>';
+const logo='<span class="ad-icon">V</span>';
+const photo=(id)=>'<img alt="" src="'+shoeArt+id+'.webp">';
+const query='<div class="ad-query">'+mag+'blue running shoes</div>';
+function screenFor(good) {
+  let view;
+  if(channel==='Meta') {
+    view='<div class="ad-feed">'+logo+'<div><b>vanta.run</b><small>Sponsored</small></div><b>•••</b></div>'+
+      (good?'<div class="ad-rush"><strong>OUTRUN<br>THE ALARM.</strong>'+photo('campaign')+'<span>VANTA / 01</span></div>':
+      '<div class="ad-fail"><b>MEGA SALE!!!</b><em>BEST QUALITY</em>'+photo('detail')+'<b>HURRY UP!!!</b></div>')+
+      '<div class="ad-shop">'+(good?'Shop now':'Learn more')+'<b>›</b></div>'+
+      '<svg class="ad-icons" viewBox="0 0 164 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 18C-9 6 5-2 10 5C16-2 28 6 10 18Z"/><path d="M28 17l1-5A8 8 0 1 1 33 17Z M54 3h18L61 18l-1-9Z M60 9l12-6 M149 2h12v16l-6-5-6 5Z"/></svg>'+
+      '<div class="ad-caption"><b>vanta.run</b> '+(good?'Mesh runners for your morning 5K. ₹2,499.':'New stock. DM for price.')+'</div>';
+  } else if(channel==='Google'){
+    view='<div class="ad-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>'+query+
+      '<div class="ad-nav"><b>All</b> Images &nbsp; Shopping &nbsp; Videos</div><div class="ad-serp"><b>Sponsored results</b>'+
+      '<div class="ad-feed">'+logo+'<div><b>Vanta</b><small>vanta.example</small></div><b>⋮</b></div>'+
+      '<div class="ad-title">'+(good?'Blue Running Shoes – ₹2,499':'Buy Shoes Online – Best Shoes')+'</div>'+
+      '<div class="ad-body">'+(good?photo('detail')+'Breathable mesh. UK 6–11. Free delivery.':'Shop the best shoes. Great quality shoes at great prices.')+'</div>'+
+      '<div class="ad-site">'+(good?'Shop by size':'Our site')+'<span>›</span></div><div class="ad-site">'+(good?'Returns & exchanges':'Read more')+'<span>›</span></div></div><div class="ad-hide">Hide sponsored results ⌃</div>';
+  } else {
+    view='<div class="ad-amz">'+query+'<small>⌖ &nbsp; Deliver to Gurugram</small></div>'+
+      '<div class="ad-results">Results <small>Filters ⌄</small></div>'+
+      '<div class="ad-pack">'+photo(good?'catalog':'detail')+'</div><div class="ad-list"><small>Sponsored ⓘ</small><b>VANTA</b>'+
+      '<div>'+(good?'Men’s Mesh Running Shoes, Cobalt Blue':'SHOES FOR MEN NEW MODEL BEST')+'</div>'+
+      '<strong>₹2,499</strong><div class="ad-ship">'+(good?'FREE delivery':'Delivery extra')+'</div><div class="ad-cart">Add to cart</div></div>';
+  }
+  return '<div class="ad-glass '+(good?'is-new':'is-old')+'">'+statusBar+view+'</div>';
+}
+function inspectAd(good){
+  lens.querySelector('#lens-name').textContent=channel+' / '+({Meta:'Instagram feed',Google:'Search',Amazon:'Sponsored Products'})[channel];
+  lens.querySelector('.lens-view').innerHTML=screenFor(good);
+  lens.querySelectorAll('.lens-tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===good)));
+}
+zoom.addEventListener('click',e=>{
+  e.stopPropagation();
+  inspectAd(card.classList.contains('fixed-ad'));
+  lens.showModal();control();
+});
+lens.querySelector('.lens-top button').onclick=()=>lens.close();
+lens.addEventListener('click',e=>{
+  if(e.target===lens){const r=lens.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)lens.close();}
+});
+lens.addEventListener('close',()=>{control();zoom.focus({preventScroll:true})});
+lens.querySelectorAll('.lens-tabs button').forEach((b,i)=>b.onclick=()=>inspectAd(!!i));
 function offer(good) {
   card.classList.toggle('fixed-ad',good);
-  card.querySelector('.fa-creative>b').textContent=spots[channel][good?4:3];
-  card.querySelector('.fa-result').textContent=good?spots[channel][5]:'Rejected';
-  hit.setAttribute('aria-label',good?'Replay the slap':'Slap this ad');
-  hit.firstElementChild.textContent=good?'Replay the slap':'Slap this ad';
+  glass.innerHTML=screenFor(good);
+  const label=good?'Replay the slap':'Slap this ad';
+  hit.setAttribute('aria-label',label);
+  hit.firstElementChild.textContent=label;
+  zoom.setAttribute('aria-label','Compare '+channel+' ads');
+  stage.setAttribute('aria-label',channel+' sample ad. '+(good?spots[channel][4]:spots[channel][3]));
 }
+
 function impact(){
   card.classList.add('struck');
   card.classList.remove('thump');
@@ -131,59 +189,75 @@ function switchChannel(next){
   card.querySelector('.fa-words h3 span').textContent=copy[0];
   card.querySelector('.fa-words h3 em').textContent=copy[1];
   card.querySelector('.fa-words p').textContent=copy[2];
-  card.querySelector('.fa-channel b').textContent=channel;
-  card.querySelector('.fa-channel small').textContent=channel==='Google'?'Search ad':'Sponsored';
   card.querySelector('.fa-fix').href='inquiry.html?service=Performance+Ads&platform='+channel;
   for(const t of tabs) t.setAttribute('aria-pressed',String(t.dataset.air===channel));
-  const logo=tabs.find(t=>t.dataset.air===channel).querySelector('svg').cloneNode(true);
-  for(const elem of logo.querySelectorAll('[id]')) elem.id+='-handset';
-  for(const elem of logo.querySelectorAll('[fill^="url"]'))elem.setAttribute('fill','url(#flight-meta-lg-handset)');
-  card.querySelector('.fa-channel i').replaceChildren(logo);
   announce.textContent='';
-  mode='auto';startAgain();syncChappalMotion();
+  mode='auto';startAgain();setChappalFrame(0);syncChappalMotion();
+}
+function holdAd(){
+  return stopped || reduced.matches || lens.open || !arenaVisible;
+}
+if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+  const visible=entry.isIntersecting && entry.intersectionRatio>=.22;
+  if(visible===arenaVisible)return;
+  arenaVisible=visible;
+  if(visible)syncChappalMotion();
+  else cancelAnimationFrame(chappalAnim.rafId);
+},{threshold:[0,.22]}).observe(stage);
+const channelOrder=['Meta','Google','Amazon'];
+function nextChannel(){
+  return channelOrder[(channelOrder.indexOf(channel)+1)%channelOrder.length];
 }
 function tick(now) {
   chappalAnim.rafId=0;
-  if(paused()||mode==='finished')return;
+  if(holdAd())return;
   const a=chappalAnim;
-  a.elapsed+=Math.min(125,Math.max(0,now-a.last));a.last=now;
-  if(mode==='auto'&&a.elapsed>=3510)startAgain();
-  const f=Math.min(23,Math.floor(a.elapsed/120));
+  a.elapsed+=Math.min(100,Math.max(0,now-a.last));a.last=now;
+  const elapsed = Math.max(0,a.elapsed - (mode==='auto'?900:0));
+  const f=lastBeat!==1 && elapsed>=1680 ? 14 : Math.min(23, Math.floor(elapsed/120));
   setChappalFrame(f);
-  const beat=f>=21?2:f>=14?1:0;
-  if(beat>0&&beat!==lastBeat)impact();
-  lastBeat=beat;
-  if(mode==='manual'&&a.elapsed>=2730){
-    mode='finished';
-    card.classList.remove('thump','struck');
+  if(f>=14 && lastBeat!==1){
+    lastBeat=1;
+    a.elapsed=(mode==='auto'?900:0)+1680;
+    impact();
     offer(true);
-    announce.textContent=channel+' ad updated. '+spots[channel][4]+'. '+spots[channel][5]+'.';
+    announce.textContent=channel+' demo updated. '+spots[channel][4]+'. '+spots[channel][5]+'.';
+  }
+  if(f>14 && elapsed>=2210){
+    setChappalFrame(23);
+    card.classList.remove('thump','struck');
+  }
+  if(lastBeat===1 && elapsed>=4800){
+    switchChannel(nextChannel());
     return;
   }
   a.rafId=requestAnimationFrame(tick);
 }
 function syncChappalMotion(){
   cancelAnimationFrame(chappalAnim.rafId);
-  if(paused()){
-    if(mode!=='finished')card.classList.add('struck');
-    setChappalFrame(14);return;
+  if(holdAd()){
+    card.classList.remove('struck','thump');
+    setChappalFrame(0);return;
   }
-  if(mode==='finished')return;
   chappalAnim.last=performance.now();
   chappalAnim.rafId=requestAnimationFrame(tick);
 }
 function slap(){
-  if(paused()){
-    mode=mode==='finished'?'auto':'finished';
-    offer(mode==='finished');
-    card.classList.toggle('struck',mode!=='finished');
-    announce.textContent=mode==='finished'?'Updated ad. '+spots[channel][4]:'Original ad.';
+  arenaVisible=true;
+  if(stopped||reduced.matches){
+    const fixed=!card.classList.contains('fixed-ad');
+    mode='auto';
+    if(fixed){lastBeat=1;chappalAnim.elapsed=900+2210;setChappalFrame(23);offer(true);}
+    else startAgain();
+    card.classList.remove('thump','struck');
+    announce.textContent=fixed?'Updated ad. '+spots[channel][4]:'Original ad.';
     return;
   }
-  if(mode==='manual')return;
+  if(mode==='manual' && lastBeat!==1)return;
+  const replay=card.classList.contains('fixed-ad');
   mode='manual';startAgain();
-  chappalAnim.elapsed=12*120;
-  setChappalFrame(12);
+  chappalAnim.elapsed=(replay?4:12)*120;
+  setChappalFrame(replay?4:12);
   syncChappalMotion();
 }
 for(const t of tabs)t.addEventListener('click',()=>switchChannel(t.dataset.air));
@@ -191,7 +265,7 @@ stage.addEventListener('click',slap);
 const requested=new URLSearchParams(location.search).get('platform');
 switchChannel(Object.hasOwn(spots,requested)?requested:'Meta');
 function control() {
-  const staticScene=paused();
+  const staticScene=stopped||reduced.matches||lens.open||!inView;
   cover.classList.toggle('still',staticScene);
   toggle.hidden = reduced.matches;
   toggle.textContent = stopped ? '▷ Play' : 'Ⅱ Pause';
@@ -200,7 +274,7 @@ function control() {
   if (staticScene) {
     cancelAnimationFrame(spireAnim.rafId);
     cancelAnimationFrame(chappalAnim.rafId);
-    if (reduced.matches) {setSpireFrame(0);setChappalFrame(14);card.classList.add('struck');}
+    if (reduced.matches) {setSpireFrame(0);setChappalFrame(14);card.classList.remove('struck','thump');}
     return;
   }
   syncSpireMotion();

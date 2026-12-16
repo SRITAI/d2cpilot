@@ -3,10 +3,14 @@
   'use strict';
 
   const origin = new URLSearchParams(location.search).get('from');
-  const source = origin === 'banner' ? 'd2c_airlines_banner_free_ticket' :
+  const source = origin === 'brands' ? 'd2c_airlines_brand_showcase' :
+      origin === 'banner' ? 'd2c_airlines_banner_free_ticket' :
       origin === 'header' ? 'd2c_airlines_header_free_ticket' : 'd2c_airlines_free_ticket_page';
   const exit = document.querySelector('#return-to-site');
-  if (origin === 'banner') {
+  if (origin === 'brands') {
+    exit.href = 'index.html#brands';
+    exit.textContent = '← Back';
+  } else if (origin === 'banner') {
     exit.href='index.html#free-audit';
     exit.textContent='← Back';
   }
